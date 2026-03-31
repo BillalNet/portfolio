@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaWiki - Détails du Projet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Palette professionnelle bleue */
+            --primary-color: #2c3e50; /* Bleu foncé */
+            --secondary-color: #3498db; /* Bleu vif */
+            --accent-color: #2980b9; /* Bleu moyen */
+            --light-color: #ecf0f1; /* Gris très clair */
+            --dark-color: #2c3e50; /* Bleu foncé */
+            --highlight: #3498db; /* Bleu vif pour accents */
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* Header - Section Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon fill="rgba(255,255,255,0.05)" points="0,100 100,0 100,100"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin: 10px 0 20px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            color: #ecf0f1;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 0 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Section principale */
+        .project-details {
+            padding: 60px 0;
+        }
+
+        .project-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .project-header h2 {
+            font-size: 2.3rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .project-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .project-header p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 20px auto 0;
+        }
+
+        .project-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .project-info {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .project-info h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary-color);
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+        }
+
+        .project-info h3 i {
+            color: var(--secondary-color);
+            font-size: 1.4rem;
+        }
+
+        .project-info ul {
+            list-style: none;
+            margin-left: 15px;
+        }
+
+        .project-info li {
+            padding: 12px 0;
+            position: relative;
+            padding-left: 30px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .project-info li:last-child {
+            border-bottom: none;
+        }
+
+        .project-info li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 12px;
+            color: var(--secondary-color);
+        }
+
+        .project-sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            align-self: start;
+        }
+
+        .project-meta {
+            margin-bottom: 25px;
+        }
+
+        .meta-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .meta-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .meta-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--light-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+
+        .meta-content h4 {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 3px;
+        }
+
+        .meta-content p {
+            margin: 0;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .tech-tag {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .project-links {
+            margin-top: 30px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .project-link:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .project-link i {
+            font-size: 1.1rem;
+        }
+
+        /* Bouton de retour */
+        .back-container {
+            text-align: center;
+            margin: 60px 0 30px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background-color: white;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--light-color);
+        }
+
+        .back-button:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 0;
+            color: white;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .fadeIn {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .project-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            nav li {
+                margin: 5px 10px;
+            }
+            
+            .project-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Section Hero -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="fadeIn">Installation d'un serveur MediaWiki</h1>
+                <p class="fadeIn">Projet d'administration système et gestion de contenu</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="accueil.html">Accueil</a></li>
+            <li><a href="competences.html">Compétences</a></li>
+            <li><a href="projets.html">Projets</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="project-details">
+            <div class="container">
+                <div class="project-header">
+                    <h2>Détails du projet</h2>
+                    <p>Le but de ce projet était d'installer et de configurer un serveur MediaWiki pour une utilisation en entreprise, permettant de créer une encyclopédie collaborative et de centraliser des informations internes.</p>
+                </div>
+                
+                <div class="project-content">
+                    <div class="project-info fadeIn">
+                        <h3><i class="fas fa-bullseye"></i> Objectif du projet</h3>
+                        <p>Mise en place d'un serveur MediaWiki pour une entreprise fictive afin de centraliser les connaissances et améliorer la collaboration entre les équipes. Le système devait être sécurisé, performant et facile à utiliser pour tous les employés.</p>
+
+                        <h3><i class="fas fa-tasks"></i> Étapes de réalisation</h3>
+                        <ul>
+                            <li><strong>Installation du serveur :</strong> Mise en place de MediaWiki sur une machine virtuelle avec Ubuntu 20.04 LTS.</li>
+                            <li><strong>Configuration du serveur web :</strong> Installation et configuration d'Apache2 et PHP pour supporter MediaWiki.</li>
+                            <li><strong>Configuration de la base de données :</strong> Installation et configuration de MySQL pour gérer les données du wiki.</li>
+                            <li><strong>Personnalisation du wiki :</strong> Adaptation de l'interface avec des thèmes spécifiques et gestion des utilisateurs pour une utilisation sécurisée.</li>
+                            <li><strong>Tests et validation :</strong> Vérification du bon fonctionnement et validation des fonctionnalités principales.</li>
+                        </ul>
+
+                        <h3><i class="fas fa-brain"></i> Compétences développées</h3>
+                        <ul>
+                            <li>Installation et configuration de serveurs Linux</li>
+                            <li>Gestion de bases de données MySQL</li>
+                            <li>Configuration de serveurs Apache2 et PHP</li>
+                            <li>Personnalisation d'applications open-source</li>
+                            <li>Gestion des utilisateurs et des permissions</li>
+                        </ul>
+
+                        <h3><i class="fas fa-exclamation-triangle"></i> Défis rencontrés</h3>
+                        <p>Le principal défi a été la gestion des droits d'accès pour s'assurer que seuls les utilisateurs autorisés peuvent modifier certaines pages sensibles. La configuration optimale de la base de données pour éviter toute perte d'information a également été cruciale.</p>
+
+                        <h3><i class="fas fa-chart-line"></i> Résultats et perspectives</h3>
+                        <p>Le projet a été un succès avec la mise en place d'un outil interne de partage de connaissances qui a amélioré la collaboration au sein de l'entreprise fictive. Les perspectives incluent l'intégration avec d'autres systèmes et l'ajout de fonctionnalités avancées de recherche.</p>
+                    </div>
+                    
+                    <div class="project-sidebar fadeIn">
+                        <div class="project-meta">
+                            <div class="meta-item">
+                                <div class="meta-icon">
+                                    <i class="fas fa-layer-group"></i>
+                                </div>
+                                <div class="meta-content">
+                                    <h4>Catégorie</h4>
+                                    <p>Administration Système</p>
+                                </div>
+                            </div>
+                            
+                            <div class="meta-item">
+                                <div class="meta-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <div class="meta-content">
+                                    <h4>Date de réalisation</h4>
+                                    <p>Janvier 2025</p>
+                                </div>
+                            </div>
+                            
+                            <div class="meta-item">
+                                <div class="meta-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="meta-content">
+                                    <h4>Durée</h4>
+                                    <p>3 semaines</p>
+                                </div>
+                            </div>
+                            
+                            <div class="meta-item">
+                                <div class="meta-icon">
+                                    <i class="fas fa-tools"></i>
+                                </div>
+                                <div class="meta-content">
+                                    <h4>Technologies utilisées</h4>
+                                    <div class="tech-tags">
+                                        <span class="tech-tag">Linux</span>
+                                        <span class="tech-tag">Apache</span>
+                                        <span class="tech-tag">MySQL</span>
+                                        <span class="tech-tag">PHP</span>
+                                        <span class="tech-tag">MediaWiki</span>
+                                        <span class="tech-tag">Ubuntu</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-links">
+                            <h3>Liens utiles</h3>
+                            <a href="https://www.mediawiki.org/" target="_blank" class="project-link">
+                                <i class="fab fa-wikipedia-w"></i> Site officiel MediaWiki
+                            </a>
+                            <a href="https://www.apache.org/" target="_blank" class="project-link">
+                                <i class="fas fa-server"></i> Apache
+                            </a>
+                            <a href="https://www.php.net/" target="_blank" class="project-link">
+                                <i class="fab fa-php"></i> PHP
+                            </a>
+                            <a href="https://www.mysql.com/" target="_blank" class="project-link">
+                                <i class="fas fa-database"></i> MySQL
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bouton de retour -->
+                <div class="back-container">
+                    <a href="projets.html" class="back-button">
+                        <i class="fas fa-arrow-left"></i> Retour aux projets
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3>Billal El Mrasni</h3>
+            <p>Étudiant en BTS SIO SISR - Spécialité Systèmes et Réseaux</p>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            
+            <p>&copy; 2025 - Billal El Mrasni - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script>
+        // Animation au défilement
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fadeIn');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            document.querySelectorAll('.project-info, .project-sidebar').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

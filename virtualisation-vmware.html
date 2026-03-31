@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtualisation avec VMware - Portfolio Billal El Mrasni</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Palette professionnelle bleue */
+            --primary-color: #2c3e50; /* Bleu foncé */
+            --secondary-color: #3498db; /* Bleu vif */
+            --accent-color: #2980b9; /* Bleu moyen */
+            --light-color: #ecf0f1; /* Gris très clair */
+            --dark-color: #2c3e50; /* Bleu foncé */
+            --highlight: #3498db; /* Bleu vif pour accents */
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* Header - Section Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon fill="rgba(255,255,255,0.05)" points="0,100 100,0 100,100"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin: 10px 0 20px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            color: #ecf0f1;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 0 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Section principale */
+        .project-details {
+            padding: 60px 0;
+        }
+
+        .project-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .project-header h2 {
+            font-size: 2.3rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .project-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .project-header p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 20px auto 0;
+        }
+
+        .project-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .project-info {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .project-info h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary-color);
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+        }
+
+        .project-info h3 i {
+            color: var(--secondary-color);
+            font-size: 1.4rem;
+        }
+
+        .project-info ul {
+            list-style: none;
+            margin-left: 15px;
+        }
+
+        .project-info li {
+            padding: 12px 0;
+            position: relative;
+            padding-left: 30px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .project-info li:last-child {
+            border-bottom: none;
+        }
+
+        .project-info li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 12px;
+            color: var(--secondary-color);
+        }
+
+        .project-sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            align-self: start;
+        }
+
+        .project-meta {
+            margin-bottom: 25px;
+        }
+
+        .meta-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .meta-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .meta-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--light-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+
+        .meta-content h4 {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 3px;
+        }
+
+        .meta-content p {
+            margin: 0;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .tech-tag {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .project-links {
+            margin-top: 30px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .project-link:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .project-link i {
+            font-size: 1.1rem;
+        }
+
+        /* Bouton de retour */
+        .back-container {
+            text-align: center;
+            margin: 60px 0 30px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background-color: white;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--light-color);
+        }
+
+        .back-button:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 0;
+            color: white;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .fadeIn {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .project-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            nav li {
+                margin: 5px 10px;
+            }
+            
+            .project-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Section Hero -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="fadeIn">Virtualisation avec VMware</h1>
+                <p class="fadeIn">Création d'environnements virtuels pour simulations réseau</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="accueil.html">Accueil</a></li>
+            <li><a href="competences.html">Compétences</a></li>
+            <li><a href="projets.html">Projets</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="project-details">
+            <div class="container">
+                <div class="project-header">
+                    <h2>Détails du projet</h2>
+                    <p>Création d'environnements virtuels avec VMware pour simuler plusieurs serveurs et tester des configurations réseau complexes sans perturber l'infrastructure physique existante.</p>
+                </div>
+                
+                <div class="project-content">
+                    <div class="project-info fadeIn">
+                        <h3><i class="fas fa-bullseye"></i> Objectifs et Contexte</h3>
+                        <p>Ce projet visait à créer et gérer des environnements virtuels à l'aide de VMware pour simuler plusieurs serveurs et tester différentes configurations réseau sans perturber l'infrastructure physique. L'objectif était de simuler des environnements multi-serveurs pour tester des configurations réseau, des déploiements d'applications et des processus de maintenance.</p>
+
+                        <h3><i class="fas fa-tasks"></i> Étapes de réalisation</h3>
+                        <ul>
+                            <li><strong>Installation de VMware ESXi :</strong> Mise en place de VMware ESXi sur un serveur physique pour créer une plateforme de virtualisation stable.</li>
+                            <li><strong>Création de machines virtuelles :</strong> Configuration de plusieurs machines virtuelles pour simuler des serveurs (web, base de données, DNS).</li>
+                            <li><strong>Configuration réseau virtuel :</strong> Mise en place d'un réseau virtuel interne pour permettre la communication entre les différentes machines virtuelles.</li>
+                            <li><strong>Test de configurations :</strong> Mise en place de VLANs, configuration d'adresses IP statiques et dynamiques, tests de communication.</li>
+                            <li><strong>Scénarios de déploiement :</strong> Simulation d'environnements réels avec installation d'applications et gestion de la charge de travail.</li>
+                        </ul>
+
+                        <h3><i class="fas fa-brain"></i> Technologies et outils utilisés</h3>
+                        <ul>
+                            <li><strong>VMware ESXi :</strong> Hyperviseur pour la virtualisation des serveurs physiques en machines virtuelles</li>
+                            <li><strong>VMware Workstation :</strong> Pour la gestion des machines virtuelles sur poste de travail</li>
+                            <li><strong>VMware vSphere :</strong> Plateforme de gestion centralisée des serveurs VMware</li>
+                            <li><strong>Virtual LANs (VLANs) :</strong> Pour la segmentation des réseaux virtuels</li>
+                            <li><strong>Serveurs web et base de données :</strong> Pour simuler des scénarios d'utilisation en production</li>
+                        </ul>
+
+                        <h3><i class="fas fa-exclamation-triangle"></i> Challenges rencontrés</h3>
+                        <p>Le projet a présenté plusieurs défis techniques :</p>
+                        <ul>
+                            <li><strong>Gestion des ressources physiques :</strong> Allocation efficace de la mémoire RAM et de la capacité de stockage pour assurer des performances optimales.</li>
+                            <li><strong>Configuration du réseau virtuel :</strong> Configuration précise des VLANs et gestion des connexions réseau entre machines virtuelles.</li>
+                            <li><strong>Surveillance et optimisation :</strong> Surveillance de l'utilisation des ressources et optimisation des performances pour éviter les goulots d'étranglement.</li>
+                        </ul>
+
+                        <h3><i class="fas fa-chart-line"></i> Résultats et perspectives</h3>
+                        <p>La virtualisation avec VMware a permis de créer des environnements multi-serveurs sans perturber l'infrastructure physique. Ce projet a renforcé mes compétences en gestion de virtualisation, optimisation des ressources et déploiement de serveurs virtuels. Les perspectives incluent l'intégration avec des solutions cloud et l'automatisation des déploiements.</p>
+                    </div>
+                    
+                    <div class="project-sidebar fadeIn">
+                        <div class="project-meta">
+                            <div class="meta-item">
+                                <div class="meta-icon">
+                                    <i class="fas fa-layer-group"></i>
+                                </div>
+                                <div class="meta-content">
+                                    <h4>Catégorie</h4>
+                                    <p>Virtualisation</p>
+                                </div>
+                            </div>
+                            
+                            <div class="meta-item">
+                                <div class="meta-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <div class="meta-content">
+                                    <h4>Date de réalisation</h4>
+                                    <p>Mars 2025</p>
+                                </div>
+                            </div>
+                            
+                            <div class="meta-item">
+                                <div class="meta-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="meta-content">
+                                    <h4>Durée</h4>
+                                    <p>4 semaines</p>
+                                </div>
+                            </div>
+                            
+                            <div class="meta-item">
+                                <div class="meta-icon">
+                                    <i class="fas fa-tools"></i>
+                                </div>
+                                <div class="meta-content">
+                                    <h4>Technologies utilisées</h4>
+                                    <div class="tech-tags">
+                                        <span class="tech-tag">VMware ESXi</span>
+                                        <span class="tech-tag">vSphere</span>
+                                        <span class="tech-tag">Virtualisation</span>
+                                        <span class="tech-tag">VLAN</span>
+                                        <span class="tech-tag">Linux</span>
+                                        <span class="tech-tag">Windows Server</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-links">
+                            <h3>Liens utiles</h3>
+                            <a href="https://www.vmware.com/products/esxi-and-esx.html" target="_blank" class="project-link">
+                                <i class="fas fa-server"></i> VMware ESXi
+                            </a>
+                            <a href="https://www.vmware.com/products/vsphere.html" target="_blank" class="project-link">
+                                <i class="fas fa-cogs"></i> VMware vSphere
+                            </a>
+                            <a href="https://www.vmware.com/products/workstation-pro.html" target="_blank" class="project-link">
+                                <i class="fas fa-laptop"></i> VMware Workstation
+                            </a>
+                            <a href="https://www.cisco.com/c/en/us/solutions/enterprise-networks/what-is-vlan.html" target="_blank" class="project-link">
+                                <i class="fas fa-network-wired"></i> Guide VLAN Cisco
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bouton de retour -->
+                <div class="back-container">
+                    <a href="projets.html" class="back-button">
+                        <i class="fas fa-arrow-left"></i> Retour aux projets
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3>Billal El Mrasni</h3>
+            <p>Étudiant en BTS SIO SISR - Spécialité Systèmes et Réseaux</p>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            
+            <p>&copy; 2025 - Billal El Mrasni - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script>
+        // Animation au défilement
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fadeIn');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            document.querySelectorAll('.project-info, .project-sidebar').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

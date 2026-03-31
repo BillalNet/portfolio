@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission d'Inventaire - Rapport de Stage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #2980b9;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --gray: #7f8c8d;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            color: var(--dark-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon fill="rgba(255,255,255,0.05)" points="0,100 100,0 100,100"/></svg>');
+            background-size: cover;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.85;
+        }
+        
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+        }
+        
+        .nav-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 30px auto 0;
+        }
+        
+        .mission-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+        }
+        
+        .mission-step {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .mission-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .step-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--light-color);
+            z-index: 1;
+        }
+        
+        .step-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .step-content h3 i {
+            color: var(--secondary-color);
+            background: rgba(52, 152, 219, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .step-content p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .step-content ul {
+            padding-left: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .step-content li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .step-content li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 5px;
+            color: var(--secondary-color);
+        }
+        
+        .tools-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary-color);
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+        }
+        
+        .tool-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .tool-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .challenge-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            border-left: 4px solid var(--accent-color);
+            transition: var(--transition);
+        }
+        
+        .challenge-card:hover {
+            transform: translateX(5px);
+        }
+        
+        .challenge-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .challenge-card h4 i {
+            color: var(--accent-color);
+            font-size: 1.8rem;
+        }
+        
+        .result-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 60px 0;
+            border-radius: 15px;
+            margin: 60px 0;
+        }
+        
+        .result-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .result-content h3 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .result-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+        
+        .gallery-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            position: relative;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .gallery-item:nth-child(1) {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+        }
+        
+        .gallery-item:nth-child(2) {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+        }
+        
+        .gallery-item:nth-child(3) {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+        
+        .conclusion {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+            border-top: 5px solid var(--secondary-color);
+        }
+        
+        .conclusion p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .conclusion p:last-child {
+            margin-bottom: 0;
+            font-style: italic;
+            color: var(--gray);
+        }
+        
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 50px 0 30px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+        
+        .footer-links a {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .mission-step {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- En-tête -->
+    <header>
+        <div class="header-content">
+            <h1>Mission d'Inventaire</h1>
+            <p class="subtitle">Travail de terrain précis et méthodique pour la mise à jour du parc matériel</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Locaux techniques</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Équipements inventoriés</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Système centralisé</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#etapes" class="nav-link active">Étapes de la mission</a>
+            <a href="#outils" class="nav-link">Outils utilisés</a>
+            <a href="#defis" class="nav-link">Défis rencontrés</a>
+            <a href="#resultats" class="nav-link">Résultats</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- Section Étapes de la mission -->
+        <section id="etapes">
+            <div class="section-header">
+                <h2>Étapes de la mission</h2>
+                <p>Déroulement méthodique de l'inventaire du parc matériel</p>
+            </div>
+            
+            <div class="mission-content">
+                <div class="mission-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-file-excel"></i> Analyse de l'existant</h3>
+                        <p>Prise de connaissance de l'ancien inventaire fourni au format Excel, devenu obsolète suite à la réorganisation des salles et du changement de matériel.</p>
+                    </div>
+                </div>
+                
+                <div class="mission-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-search"></i> Inspection des locaux</h3>
+                        <p>Visite des deux locaux techniques et inspection minutieuse de chaque baie pour identifier tous les équipements présents.</p>
+                        <ul>
+                            <li>Notation précise du nom de chaque équipement</li>
+                            <li>Position physique dans la baie</li>
+                            <li>Statut (actif ou inactif)</li>
+                            <li>Fabricant et modèle</li>
+                            <li>Type d'équipement (serveur, switch, routeur...)</li>
+                            <li>Numéro de série</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mission-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-sitemap"></i> Classification et organisation</h3>
+                        <p>Classification des équipements par catégories pour faciliter leur intégration dans l'outil de gestion du parc informatique GLPI.</p>
+                        <p>Cette organisation a permis une structuration logique du parc matériel selon différents critères :</p>
+                        <ul>
+                            <li>Type d'équipement</li>
+                            <li>Localisation physique</li>
+                            <li>Statut opérationnel</li>
+                            <li>Responsable technique</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mission-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-database"></i> Saisie des données</h3>
+                        <p>Saisie de l'ensemble des informations collectées dans le logiciel GLPI, avec ajout de données complémentaires :</p>
+                        <ul>
+                            <li>Bâtiment de localisation</li>
+                            <li>Groupe technique associé</li>
+                            <li>Nom du responsable technique</li>
+                            <li>Date d'installation</li>
+                            <li>Informations de garantie</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Outils utilisés -->
+        <section id="outils">
+            <div class="section-header">
+                <h2>Outils utilisés</h2>
+                <p>Les solutions techniques mobilisées pour mener à bien la mission</p>
+            </div>
+            
+            <div class="tools-section">
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fab fa-microsoft"></i>
+                    </div>
+                    <h4>Microsoft Excel</h4>
+                    <p>Exploitation et restructuration des anciennes données d'inventaire.</p>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h4>GLPI</h4>
+                    <p>Logiciel spécialisé pour la centralisation et l'organisation du parc informatique.</p>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h4>Observation directe</h4>
+                    <p>Relevés terrain dans les salles techniques pour une vision réelle de l'infrastructure.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Défis rencontrés -->
+        <section id="defis">
+            <div class="section-header">
+                <h2>Défis rencontrés</h2>
+                <p>Obstacles surmontés durant la mission d'inventaire</p>
+            </div>
+            
+            <div class="mission-content">
+                <div class="challenge-card">
+                    <h4><i class="fas fa-file-contract"></i> Écart documentaire</h4>
+                    <p>L'écart significatif entre l'ancien inventaire et l'état réel du matériel présent sur le terrain. De nombreux équipements étaient mal identifiés ou non référencés.</p>
+                    <p><strong>Solution :</strong> Croisement systématique des données Excel avec les observations terrain et validation par le technicien référent.</p>
+                </div>
+                
+                <div class="challenge-card">
+                    <h4><i class="fas fa-door-closed"></i> Accessibilité des baies</h4>
+                    <p>Certaines baies étaient difficilement accessibles, compliquant l'inspection visuelle et la collecte des données.</p>
+                    <p><strong>Solution :</strong> Planification des interventions en coordination avec les équipes techniques et utilisation d'outils spécifiques pour accéder aux zones difficiles.</p>
+                </div>
+                
+                <div class="challenge-card">
+                    <h4><i class="fas fa-tag"></i> Absence d'étiquetage</h4>
+                    <p>L'absence d'étiquetage clair sur certains appareils a nécessité de recourir à d'autres méthodes d'identification.</p>
+                    <p><strong>Solution :</strong> Utilisation des numéros de série, consultation des logs système et assistance du technicien référent pour identifier les équipements problématiques.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Résultats -->
+        <section id="resultats">
+            <div class="section-header">
+                <h2>Résultats obtenus</h2>
+                <p>Bilan de la mission d'inventaire</p>
+            </div>
+            
+            <div class="result-section">
+                <div class="result-content">
+                    <h3>Mission accomplie</h3>
+                    <p>L'inventaire des deux salles serveurs est entièrement terminé. Les données ont été répertoriées et saisies dans GLPI, permettant ainsi une gestion future plus efficace du parc informatique.</p>
+                </div>
+            </div>
+            
+            
+            
+            <div class="conclusion">
+                <p>Cette mission d'inventaire a été une expérience enrichissante qui m'a permis de développer des compétences essentielles en gestion de parc informatique. J'ai appris à mener un travail de terrain précis et méthodique, à gérer des données complexes, et à surmonter des obstacles pratiques dans un environnement technique réel.</p>
+                <p>La mise à jour complète de l'inventaire dans GLPI fournit désormais à l'organisation une base de données fiable et actualisée, essentielle pour la maintenance, la planification des mises à jour et la gestion des ressources informatiques.</p>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Pied de page -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>À propos</h3>
+                    <p>Rapport de stage présentant la mission d'inventaire du parc matériel réalisée durant mon stage en administration système et réseaux.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <div class="footer-links">
+                        <a href="#etapes"><i class="fas fa-arrow-right"></i> Étapes de la mission</a>
+                        <a href="#outils"><i class="fas fa-arrow-right"></i> Outils utilisés</a>
+                        <a href="#defis"><i class="fas fa-arrow-right"></i> Défis rencontrés</a>
+                        <a href="#resultats"><i class="fas fa-arrow-right"></i> Résultats obtenus</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Compétences développées</h3>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-check-circle"></i> Gestion de parc informatique</a>
+                        <a href="#"><i class="fas fa-check-circle"></i> Collecte de données terrain</a>
+                        <a href="#"><i class="fas fa-check-circle"></i> Utilisation de GLPI</a>
+                        <a href="#"><i class="fas fa-check-circle"></i> Résolution de problèmes techniques</a>
+                    </div>
+                </div>
+            </div>
+                            
+                <!-- Bouton de retour -->
+                <div class="back-container">
+                    <a href="projets.html" class="back-button">
+                        <i class="fas fa-arrow-left"></i> Retour aux projets
+                    </a>
+                </div>
+            <div class="copyright">
+                <p>&copy; 2025 - Mission d'Inventaire - Rapport de Stage</p>
+            </div>
+        </div>
+
+    </footer>
+    
+    <script>
+        // Navigation fluide
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                
+                // Mise à jour de la navigation active
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Animation au défilement
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Appliquer aux éléments
+            document.querySelectorAll('.mission-step, .tool-card, .challenge-card, .gallery-item').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

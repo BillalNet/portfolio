@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réorganisation Réseau - Portfolio Billal El Mrasni</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Palette professionnelle bleue */
+            --primary-color: #2c3e50; /* Bleu foncé */
+            --secondary-color: #3498db; /* Bleu vif */
+            --accent-color: #2980b9; /* Bleu moyen */
+            --light-color: #ecf0f1; /* Gris très clair */
+            --dark-color: #2c3e50; /* Bleu foncé */
+            --highlight: #3498db; /* Bleu vif pour accents */
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* Header - Section Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon fill="rgba(255,255,255,0.05)" points="0,100 100,0 100,100"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin: 10px 0 20px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            color: #ecf0f1;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 0 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Section projet */
+        .project-section {
+            padding: 60px 0;
+        }
+
+        .project-container {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            position: relative;
+            color: var(--primary-color);
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-top: 40px;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 30px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        li::before {
+            content: '\f054';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .tech-item {
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--secondary-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tech-item i {
+            font-size: 1.2rem;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            margin-top: 30px;
+        }
+
+        .back-button:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 0;
+            color: white;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            nav li {
+                margin: 5px 10px;
+            }
+            
+            .project-container {
+                padding: 25px;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Section Hero -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="fade-in">Réorganisation du Réseau d'Entreprise</h1>
+                <p class="fade-in">Optimisation des performances et de la sécurité réseau</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="accueil.html">Accueil</a></li>
+            <li><a href="competences.html">Compétences</a></li>
+            <li><a href="projets.html">Projets</a></li>
+            <li><a href="cv.html">CV</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="project-section">
+        <div class="container">
+            <h2 class="section-title">Détails du Projet</h2>
+            
+            <div class="project-container fade-in">
+                <h2>Objectifs et Contexte</h2>
+                <p>Ce projet consistait à réorganiser le réseau d'une entreprise fictive en mettant en place une segmentation en VLANs, une gestion optimale des sous-réseaux et une amélioration de la sécurité du réseau. L'objectif principal était d'optimiser les performances et de renforcer la sécurité en isolant les différentes parties du réseau.</p>
+
+                <h2>Étapes de la réalisation</h2>
+                <ul>
+                    <li><strong>Analyse du réseau existant :</strong> J'ai commencé par une analyse approfondie du réseau existant de l'entreprise, en identifiant les différents équipements réseau (routeurs, switchs, pare-feu, etc.), et les problèmes rencontrés, tels que des conflits d'adresses IP et un manque de sécurité.</li>
+                    <li><strong>Segmentation en VLANs :</strong> J'ai mis en place des VLANs pour séparer le réseau en plusieurs segments : un pour les utilisateurs, un pour les serveurs et un pour les équipements de gestion réseau. Cela permettait de mieux gérer la bande passante et de sécuriser les différents segments du réseau.</li>
+                    <li><strong>Gestion des sous-réseaux :</strong> Pour mieux exploiter les ressources disponibles, j'ai effectué une planification des sous-réseaux en utilisant le VLSM (Variable Length Subnet Masking), ce qui a permis d'adapter la taille des sous-réseaux en fonction des besoins de chaque département de l'entreprise.</li>
+                    <li><strong>Amélioration de la sécurité :</strong> Des mesures de sécurité ont été mises en place, notamment la configuration de pare-feu pour bloquer l'accès non autorisé, la mise en place de VPN pour sécuriser les connexions distantes et la mise en œuvre de politiques de contrôle d'accès (ACLs) sur les switchs pour restreindre l'accès aux ressources critiques.</li>
+                    <li><strong>Tests et validation :</strong> Une fois les configurations effectuées, des tests de connectivité ont été réalisés pour s'assurer que tous les VLANs étaient bien configurés, que les sous-réseaux étaient correctement divisés et que les mesures de sécurité étaient efficaces.</li>
+                </ul>
+
+                <h2>Technologies et outils utilisés</h2>
+                <div class="tech-list">
+                    <div class="tech-item">
+                        <i class="fas fa-network-wired"></i>
+                        <span>Switchs Cisco</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fas fa-network-wired"></i>
+                        <span>Routeurs Cisco</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fas fa-fire"></i>
+                        <span>Pare-feu</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>VPN</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fas fa-cogs"></i>
+                        <span>VLSM</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fas fa-users"></i>
+                        <span>ACLs</span>
+                    </div>
+                </div>
+
+                <h2>Challenges rencontrés</h2>
+                <p>Le projet a présenté plusieurs défis, notamment :</p>
+                <ul>
+                    <li><strong>Problèmes de compatibilité :</strong> Certains équipements existants n'étaient pas compatibles avec les nouvelles configurations de VLANs. J'ai dû adapter les paramètres pour garantir une transition fluide.</li>
+                    <li><strong>Gestion des adresses IP :</strong> La gestion des adresses IP a été complexe en raison de la nécessité de bien répartir les sous-réseaux en fonction des besoins spécifiques des départements, sans gaspiller de ressources.</li>
+                    <li><strong>Configuration des ACLs :</strong> La configuration des ACLs pour sécuriser les différents segments du réseau a nécessité des ajustements fins, en particulier pour garantir que les utilisateurs aient accès aux ressources nécessaires sans compromettre la sécurité.</li>
+                </ul>
+
+                <h2>Conclusion</h2>
+                <p>Le projet de réorganisation du réseau a été un succès. Grâce à la mise en place de VLANs, à la gestion des sous-réseaux et aux mesures de sécurité renforcées, le réseau de l'entreprise est désormais plus performant et sécurisé. Ce projet m'a permis de développer mes compétences en administration réseau, gestion de la sécurité informatique et configuration des équipements Cisco.</p>
+
+                <a href="projets.html" class="back-button">← Retour aux projets</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3>Billal El Mrasni</h3>
+            <p>Étudiant en BTS SIO SISR - Spécialité Systèmes et Réseaux</p>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            
+            <p>&copy; 2025 - Billal El Mrasni - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script>
+        // Animation au défilement
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            document.querySelectorAll('.project-container').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

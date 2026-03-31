@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compétences - Portfolio Billal El Mrasni</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Palette professionnelle bleue */
+            --primary-color: #2c3e50; /* Bleu foncé */
+            --secondary-color: #3498db; /* Bleu vif */
+            --accent-color: #2980b9; /* Bleu moyen */
+            --light-color: #ecf0f1; /* Gris très clair */
+            --dark-color: #2c3e50; /* Bleu foncé */
+            --highlight: #3498db; /* Bleu vif pour accents */
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* Header - Section Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon fill="rgba(255,255,255,0.05)" points="0,100 100,0 100,100"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin: 10px 0 20px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            color: #ecf0f1;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 0 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Section principale */
+        .skills-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+            color: var(--primary-color);
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .section-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+        }
+
+        /* Grille de compétences */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .skill-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            border-left-color: var(--accent-color);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(52, 152, 219, 0.05) 100%);
+            z-index: 0;
+        }
+
+        .skill-card h3 {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .skill-card h3 i {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            width: 50px;
+            height: 50px;
+            background: rgba(52, 152, 219, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .skill-card ul {
+            list-style: none;
+            margin: 20px 0 30px;
+            padding-left: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-card li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .skill-card li:last-child {
+            border-bottom: none;
+        }
+
+        .skill-card li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 10px;
+            color: var(--secondary-color);
+        }
+
+        /* Barre de progression */
+        .progress-container {
+            margin-top: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #e0e6eb;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-level {
+            height: 100%;
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .progress-level::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+            animation: progressAnimation 1.5s ease-out forwards;
+        }
+
+        /* Niveaux de compétences */
+        .intermediate .progress-level::after { width: 70%; }
+        .network .progress-level::after { width: 65%; }
+        .scripting .progress-level::after { width: 50%; }
+        .virtualization .progress-level::after { width: 60%; }
+        .security .progress-level::after { width: 40%; }
+
+        .intermediate .progress-level::after { background: var(--secondary-color); }
+        .network .progress-level::after { background: var(--accent-color); }
+        .scripting .progress-level::after { background: #3498db; }
+        .virtualization .progress-level::after { background: #2980b9; }
+        .security .progress-level::after { background: #2c3e50; }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes progressAnimation {
+            from { width: 0; }
+        }
+
+        .fadeInUp {
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        .delay-5 { animation-delay: 1s; }
+
+        /* Boutons */
+        .btn-container {
+            text-align: center;
+            margin: 60px 0 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            font-size: 1.1rem;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 0;
+            color: white;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            nav li {
+                margin: 5px 10px;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Section Hero -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="fadeInUp">Mes Compétences</h1>
+                <p class="fadeInUp delay-1">Découvrez mes compétences techniques acquises durant ma formation en BTS SIO SISR</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <ul>
+     	    <li><a href="accueil.html">Profil</a></li>
+            <li><a href="competences.html">Compétences</a></li>
+            <li><a href="projets.html">Projets</a></li>
+            <li><a href="cv.html" class="active">CV</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="veille.html" class="active">Veille technologique</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="skills-section">
+            <div class="container">
+                <h2 class="section-title">Compétences Techniques</h2>
+                <div class="section-intro">
+                    <p>Voici un aperçu détaillé de mes compétences actuelles, acquises au cours de ma première année de BTS SIO, option SISR.</p>
+                </div>
+                
+                <div class="skills-grid">
+                    <!-- Administration Système -->
+                    <div class="skill-card fadeInUp">
+                        <h3><i class="fas fa-server"></i> Administration Système</h3>
+                        <ul>
+                            <li>Installation de Windows Server et Linux</li>
+                            <li>Active Directory, gestion des utilisateurs</li>
+                            <li>Services : DHCP, DNS, partages réseau</li>
+                        </ul>
+                        
+                        
+                    </div>
+                    
+                    <!-- Réseaux -->
+                    <div class="skill-card fadeInUp delay-1">
+                        <h3><i class="fas fa-network-wired"></i> Réseaux</h3>
+                        <ul>
+                            <li>Configuration de VLAN et routage statique</li>
+                            <li>Adressage IP et sous-réseautage</li>
+                            <li>Utilisation de Cisco Packet Tracer</li>
+                            <li>Configuration de routeurs et commutateurs</li>
+                        </ul>
+                      
+  
+                        
+                    </div>
+                    
+                    <!-- Scripting & Automatisation -->
+                    <div class="skill-card fadeInUp delay-2">
+                        <h3><i class="fas fa-terminal"></i> Scripting & Automatisation</h3>
+                        <ul>
+                            <li>Scripts batch et PowerShell</li>
+                            <li>Bases du scripting bash (Linux)</li>
+                            <li>Automatisation de tâches système</li>
+                        </ul>
+                        
+                        
+                    </div>
+                    
+                    <!-- Virtualisation -->
+                    <div class="skill-card fadeInUp delay-3">
+                        <h3><i class="fas fa-laptop-code"></i> Virtualisation</h3>
+                        <ul>
+                            <li>Création de réseaux internes entre VM</li>
+                            <li>Déploiement d'environnements virtuels</li>
+                            <li>Gestion des ressources virtuelles</li>
+                        </ul>
+                        
+                        
+                    </div>
+                                        
+                    <!-- Compétences supplémentaires -->
+                    <div class="skill-card fadeInUp delay-5">
+                        <h3><i class="fas fa-plus-circle"></i> Autres Compétences</h3>
+                        <ul>
+                            <li>Gestion de bases de données (SQL)</li>
+                            <li>Développement web (HTML, CSS)</li>
+                            <li>Gestion de sauvegardes</li>
+                            <li>Support utilisateur</li>
+                        </ul>
+                        </div>
+		    <!-- Cybersécurité -->
+                    <div class="skill-card fadeInUp delay-5">
+                        <h3><i class="fas fa-shield-alt"></i> Cybersécurité</h3>
+                        <ul>
+                            <li>Notions de sécurité et bonnes pratiques</li>
+                            <li>Configuration de pare-feux Windows</li>
+                            <li>Gestion des permissions</li>
+                        </ul>
+                        
+                    </div>
+                </div>
+                
+                <div class="btn-container">
+                    <a href="projets.html" class="btn">Voir mes projets</a>
+                    <a href="contact.html" class="btn">Me contacter</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3>Billal El Mrasni</h3>
+            <p>Étudiant en BTS SIO SISR - Spécialité Systèmes et Réseaux</p>
+            
+            <p>&copy; 2025 - Billal El Mrasni - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script>
+        // Animation au défilement
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fadeInUp');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            document.querySelectorAll('.skill-card').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Animation des barres de progression
+            const progressBars = document.querySelectorAll('.progress-level');
+            progressBars.forEach(bar => {
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.transition = 'width 1.5s ease-out';
+                    bar.style.width = bar.getAttribute('data-width') || bar.style.width;
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>

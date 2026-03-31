@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réorganisation Réseau - Projet Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Réorganisation du Réseau d'une Entreprise</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="accueil.html">Accueil</a></li>
+            <li><a href="competences.html">Compétences</a></li>
+            <li><a href="projets.html">Projets</a></li>
+            <li><a href="contact.html">contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="projet-details" class="fade-in">
+            <h2>Objectifs et Contexte</h2>
+            <p>Ce projet consistait à réorganiser le réseau d'une entreprise fictive en mettant en place une segmentation en VLANs, une gestion optimale des sous-réseaux et une amélioration de la sécurité du réseau. L'objectif principal était d'optimiser les performances et de renforcer la sécurité en isolant les différentes parties du réseau.</p>
+
+            <h2>Étapes de la réalisation</h2>
+            <ul>
+                <li><strong>Analyse du réseau existant :</strong> J'ai commencé par une analyse approfondie du réseau existant de l'entreprise, en identifiant les différents équipements réseau (routeurs, switchs, pare-feu, etc.), et les problèmes rencontrés, tels que des conflits d'adresses IP et un manque de sécurité.</li>
+                <li><strong>Segmentation en VLANs :</strong> J'ai mis en place des VLANs pour séparer le réseau en plusieurs segments : un pour les utilisateurs, un pour les serveurs et un pour les équipements de gestion réseau. Cela permettait de mieux gérer la bande passante et de sécuriser les différents segments du réseau.</li>
+                <li><strong>Gestion des sous-réseaux :</strong> Pour mieux exploiter les ressources disponibles, j'ai effectué une planification des sous-réseaux en utilisant le VLSM (Variable Length Subnet Masking), ce qui a permis d'adapter la taille des sous-réseaux en fonction des besoins de chaque département de l'entreprise.</li>
+                <li><strong>Amélioration de la sécurité :</strong> Des mesures de sécurité ont été mises en place, notamment la configuration de pare-feu pour bloquer l'accès non autorisé, la mise en place de VPN pour sécuriser les connexions distantes et la mise en œuvre de politiques de contrôle d'accès (ACLs) sur les switchs pour restreindre l'accès aux ressources critiques.</li>
+                <li><strong>Tests et validation :</strong> Une fois les configurations effectuées, des tests de connectivité ont été réalisés pour s'assurer que tous les VLANs étaient bien configurés, que les sous-réseaux étaient correctement divisés et que les mesures de sécurité étaient efficaces.</li>
+            </ul>
+
+            <h2>Technologies et outils utilisés</h2>
+            <ul>
+                <li><i class="fas fa-network-wired"></i> <strong>Switchs Cisco</strong> : Pour la segmentation en VLANs et la gestion du réseau.</li>
+                <li><i class="fas fa-network-wired"></i> <strong>Routeurs Cisco</strong> : Pour la gestion du routage entre les VLANs et l'accès à l'internet.</li>
+                <li><i class="fas fa-fire"></i> <strong>Pare-feu</strong> : Pour la sécurisation du réseau et le filtrage du trafic entrant et sortant.</li>
+                <li><i class="fas fa-shield-alt"></i> <strong>VPN</strong> : Mise en place de connexions sécurisées pour les utilisateurs distants.</li>
+                <li><i class="fas fa-cogs"></i> <strong>VLSM</strong> : Méthode de découpage efficace des sous-réseaux.</li>
+                <li><i class="fas fa-users"></i> <strong>ACLs</strong> : Liste de contrôle d'accès pour restreindre l'accès aux ressources sensibles.</li>
+            </ul>
+
+            <h2>Challenges rencontrés</h2>
+            <p>Le projet a présenté plusieurs défis, notamment :</p>
+            <ul>
+                <li><strong>Problèmes de compatibilité :</strong> Certains équipements existants n'étaient pas compatibles avec les nouvelles configurations de VLANs. J'ai dû adapter les paramètres pour garantir une transition fluide.</li>
+                <li><strong>Gestion des adresses IP :</strong> La gestion des adresses IP a été complexe en raison de la nécessité de bien répartir les sous-réseaux en fonction des besoins spécifiques des départements, sans gaspiller de ressources.</li>
+                <li><strong>Configuration des ACLs :</strong> La configuration des ACLs pour sécuriser les différents segments du réseau a nécessité des ajustements fins, en particulier pour garantir que les utilisateurs aient accès aux ressources nécessaires sans compromettre la sécurité.</li>
+            </ul>
+
+            <h2>Conclusion</h2>
+            <p>Le projet de réorganisation du réseau a été un succès. Grâce à la mise en place de VLANs, à la gestion des sous-réseaux et aux mesures de sécurité renforcées, le réseau de l'entreprise est désormais plus performant et sécurisé. Ce projet m'a permis de développer mes compétences en administration réseau, gestion de la sécurité informatique et configuration des équipements Cisco.</p>
+
+            <a href="projets.html" class="back-button">← Retour aux projets</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - Mon Portfolio</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projets - Portfolio Billal El Mrasni</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Palette professionnelle bleue */
+            --primary-color: #2c3e50; /* Bleu foncé */
+            --secondary-color: #3498db; /* Bleu vif */
+            --accent-color: #2980b9; /* Bleu moyen */
+            --light-color: #ecf0f1; /* Gris très clair */
+            --dark-color: #2c3e50; /* Bleu foncé */
+            --highlight: #3498db; /* Bleu vif pour accents */
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* Header - Section Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon fill="rgba(255,255,255,0.05)" points="0,100 100,0 100,100"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin: 10px 0 20px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            color: #ecf0f1;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 0 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Section principale */
+        .projects-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+            color: var(--primary-color);
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .section-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+        }
+
+        /* Filtres de catégories */
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background-color: white;
+            border: 1px solid var(--secondary-color);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        /* Grille de projets */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon fill="rgba(255,255,255,0.1)" points="0,0 100,100 0,100"/></svg>');
+            background-size: cover;
+        }
+
+        .project-image i {
+            font-size: 3.5rem;
+            z-index: 2;
+        }
+
+        .project-category {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 3;
+        }
+
+        .project-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-content h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .project-content h3 i {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+        }
+
+        .project-content p {
+            margin: 15px 0;
+            flex-grow: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .project-tag {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            width: fit-content;
+        }
+
+        .project-link:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        /* Bouton de retour */
+        .back-container {
+            text-align: center;
+            margin: 60px 0 30px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background-color: white;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--light-color);
+        }
+
+        .back-button:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 0;
+            color: white;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fadeInUp {
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        .delay-5 { animation-delay: 1.0s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            nav li {
+                margin: 5px 10px;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Section Hero -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="fadeInUp">Mes Projets</h1>
+                <p class="fadeInUp delay-1">Découvrez mes réalisations techniques et professionnelles</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <ul>
+      <li><a href="accueil.html">Profil</a></li>
+            <li><a href="competences.html">Compétences</a></li>
+            <li><a href="projets.html" class="active">Projets</a></li>
+            <li><a href="cv.html" class="active">CV</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="veille.html" class="active">Veille technologique</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="projects-section">
+            <div class="container">
+                <h2 class="section-title">Mes Réalisations</h2>
+                <div class="section-intro">
+                    <p>Voici une sélection de projets que j'ai réalisés dans le cadre de ma formation ou à titre personnel, mettant en valeur mes compétences techniques.</p>
+                </div>
+                
+                <!-- Filtres de catégories -->
+                <div class="category-filters">
+                    <button class="filter-btn active" data-filter="all">Tous</button>
+                    <button class="filter-btn" data-filter="system">Administration Système</button>
+                    <button class="filter-btn" data-filter="network">Réseaux</button>
+                    <button class="filter-btn" data-filter="security">Sécurité</button>
+                    <button class="filter-btn" data-filter="virtualization">Virtualisation</button>
+                </div>
+                
+                <!-- Grille de projets -->
+                <div class="projects-grid">
+                    <!-- Projet 1: Installation d'un serveur MediaWiki -->
+                    <div class="project-card fadeInUp" data-category="system">
+                        <div class="project-image">
+                            <div class="project-category">Système</div>
+                            <i class="fab fa-wikipedia-w"></i>
+                        </div>
+                        <div class="project-content">
+                            <h3><i class="fas fa-server"></i> Installation d'un serveur MediaWiki</h3>
+                            <p>Installation complète d'un serveur MediaWiki sur une machine virtuelle avec configuration de la base de données MySQL, gestion des utilisateurs et optimisation des performances.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">Linux</span>
+                                <span class="project-tag">MySQL</span>
+                                <span class="project-tag">Apache</span>
+                                <span class="project-tag">PHP</span>
+                            </div>
+                            <a href="mediawiki.html" class="project-link">Voir les détails <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- Projet 2: Grégoire Construction -->
+                    <div class="project-card fadeInUp delay-1" data-category="network">
+                        <div class="project-image">
+                            <div class="project-category">Réseau</div>
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <div class="project-content">
+                            <h3><i class="fas fa-project-diagram"></i> Grégoire Construction</h3>
+                            <p>Réorganisation complète du système réseau d'une entreprise fictive avec segmentation en VLANs, gestion des sous-réseaux, amélioration de la sécurité et documentation technique.</p>
+                            <div class="project-tags">
+                                <span class="project-tag">VLAN</span>
+                                <span class="project-tag">Cisco</span>
+                                <span class="project-tag">Sécurité</span>  
+                                <span class="project-tag">TCP/IP</span>
+                            </div>
+                            <a href="reorganisation-reseau.html" class="project-link">Voir les détails <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    
+                    <!-- Projet 4: Projet Appli-Frais -->
+<div class="project-card fadeInUp delay-3" data-category="network">
+    <div class="project-image">
+        <div class="project-category">Infrastructure & Sécurité</div>
+        <i class="fas fa-shield-alt"></i>
+    </div>
+
+    <div class="project-content">
+        <h3><i class="fas fa-network-wired"></i> Projet Appli-Frais – Architecture & Sécurisation</h3>
+
+        <p>
+            Mise en place de l’infrastructure technique pour l’application Appli-Frais du laboratoire GSB : 
+            déploiement de serveurs Web et SQL séparés, sécurisation des accès, 
+            configuration d’une DMZ, filtrage via firewall, authentification, chiffrement HTTPS 
+            et mise en place des services réseau nécessaires à l’hébergement interne de l’application.
+        </p>
+
+        <div class="project-tags">
+            <span class="project-tag">Architecture Réseau</span>
+            <span class="project-tag">DMZ</span>
+            <span class="project-tag">HTTPS / TLS</span>
+            <span class="project-tag">Firewall</span>
+            <span class="project-tag">Sécurité</span>
+            <span class="project-tag">Linux / Windows Server</span>
+        </div>
+
+        <a href="projet-appli-frais.html" class="project-link">
+            Voir les détails <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+</div>
+
+                    
+
+		  <!-- Projet 7: Inventaire -->
+<div class="project-card fadeInUp delay-5" data-category="system">
+    <div class="project-image">
+        <div class="project-category">Sauvegarde</div>
+        <i class="fas fa-boxes"></i>
+    </div>
+    <div class="project-content">
+        <h3><i class="fas fa-hdd"></i> Inventaire </h3>
+        <p>Conception et mise en œuvre d'un système de sauvegarde automatisé pour les serveurs critiques, avec rotation des sauvegardes et tests de restauration réguliers.</p>
+        <div class="project-tags">
+            <span class="project-tag">Bacula</span>
+            <span class="project-tag">Rsync</span>
+            <span class="project-tag">RAID</span>
+            <span class="project-tag">Scripting</span>
+        </div>
+        <a href="inventaire.html" class="project-link">Voir les détails <i class="fas fa-arrow-right"></i></a>
+    </div>
+</div>
+                </div>
+                
+                <!-- Bouton de retour -->
+                <div class="back-container">
+                    <a href="accueil.html" class="back-button">
+                        <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3>Billal El Mrasni</h3>
+            <p>Étudiant en BTS SIO SISR - Spécialité Systèmes et Réseaux</p>
+
+            <p>&copy; 2025 - Billal El Mrasni - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script>
+        // Animation au défilement
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fadeInUp');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            document.querySelectorAll('.project-card').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Filtrage des projets
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Retirer la classe active de tous les boutons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Ajouter la classe active au bouton cliqué
+                    button.classList.add('active');
+                    
+                    const filter = button.getAttribute('data-filter');
+                    
+                    // Filtrer les projets
+                    projectCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
