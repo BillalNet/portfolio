@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -34,8 +33,8 @@
         }
 
         .container {
-            width: 90%;
-            max-width: 1200px;
+            width: 92%;
+            max-width: 1280px;
             margin: 0 auto;
             padding: 0 15px;
         }
@@ -47,20 +46,19 @@
         h1, h2, h3 {
             font-weight: 700;
             line-height: 1.2;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         p {
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             color: #555;
         }
 
         /* HERO */
-
         .hero {
             background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
             color: white;
-            min-height: 40vh;
+            min-height: 32vh;
             display: flex;
             align-items: center;
             position: relative;
@@ -82,28 +80,19 @@
         .hero-content {
             position: relative;
             z-index: 2;
-            max-width: 800px;
+            max-width: 850px;
             margin: 0 auto;
             padding: 20px;
         }
 
         .hero h1 {
             font-size: 2.8rem;
-            margin: 10px 0 20px;
+            margin: 0;
             letter-spacing: 1px;
             text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
         }
 
-        .hero p {
-            font-size: 1.3rem;
-            opacity: 0.9;
-            color: #ecf0f1;
-            max-width: 800px;
-            margin: 0 auto 30px;
-        }
-
         /* NAV */
-
         nav {
             background-color: var(--primary-color);
             padding: 15px 0;
@@ -154,7 +143,6 @@
         }
 
         /* SECTION */
-
         .veille-section {
             padding: 60px 0;
         }
@@ -162,7 +150,7 @@
         .section-title {
             text-align: center;
             font-size: 2.5rem;
-            margin-bottom: 60px;
+            margin-bottom: 50px;
             position: relative;
             color: var(--primary-color);
         }
@@ -179,89 +167,54 @@
             border-radius: 2px;
         }
 
-        /* CARDS */
-
-        .veille-content {
-            display: grid;
-            gap: 40px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .veille-card {
-            background: white;
-            border-radius: 10px;
-            padding: 30px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-            transition: var(--transition);
-            border-left: 4px solid var(--secondary-color);
-        }
-
-        .veille-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .veille-card h3 {
-            color: var(--primary-color);
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            font-size: 1.5rem;
-        }
-
-        .veille-card h3 i {
-            color: var(--secondary-color);
-        }
-
-        .date {
-            color: var(--accent-color);
-            font-weight: 600;
-            margin-bottom: 15px;
-            display: block;
-        }
-
-        .veille-card a {
-            color: var(--secondary-color);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .veille-card a:hover {
-            text-decoration: underline;
-        }
-
-        /* TAGS */
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        .tag {
-            background: rgba(52, 152, 219, 0.1);
-            color: var(--secondary-color);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-
-        /* METHODO */
-
+        /* METHODO & START.ME */
         .methodology {
             background: white;
             border-radius: 10px;
-            padding: 30px;
+            padding: 35px;
             box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
-        .methodology h3 {
+        .methodo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .methodo-header h3 {
             color: var(--primary-color);
-            margin-bottom: 20px;
+            margin-bottom: 0;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .methodo-header h3 i {
+            color: var(--secondary-color);
+        }
+
+        .btn-startme {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .btn-startme:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
         }
 
         .tools-minimal {
@@ -269,92 +222,145 @@
             justify-content: space-around;
             flex-wrap: wrap;
             gap: 15px;
-            margin: 25px 0;
-            padding-bottom: 25px;
-            border-bottom: 1px solid #eee;
+            margin: 25px 0 35px;
+            padding: 18px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
         }
 
         .t-item {
             font-weight: 600;
-            color: var(--secondary-color);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .t-item i {
-            margin-right: 8px;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
         }
 
-        /* SOURCES */
-
+        /* GRILLE 3 COLONNES (CLOUD / ACTUS / IA) */
         .sources-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
         }
 
         .source-col {
             background: #f8f9fa;
-            border-radius: 8px;
+            border-radius: 10px;
             border: 1px solid #e9ecef;
             transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
 
         .source-col:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
         }
 
         .s-header {
-            padding: 12px;
-            border-radius: 8px 8px 0 0;
+            padding: 16px;
             color: white;
             font-weight: bold;
             text-align: center;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
         }
 
-        .cyber {
-            background: #2c3e50;
-        }
-
-        .network {
+        .cloud-bg {
             background: #2980b9;
         }
 
-        .linux {
-            background: #27ae60;
+        .actus-bg {
+            background: #2c3e50;
+        }
+
+        .ia-bg {
+            background: #16a085;
+        }
+
+        .s-body {
+            padding: 22px;
+            flex-grow: 1;
+        }
+
+        .s-subcat {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #7f8c8d;
+            font-weight: 700;
+            margin: 18px 0 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .s-subcat:first-child {
+            margin-top: 0;
         }
 
         .s-links {
             list-style: none;
-            padding: 15px;
         }
 
         .s-links li {
-            padding: 8px 0;
-            border-bottom: 1px solid #dee2e6;
-        }
-
-        .s-links li:last-child {
-            border-bottom: none;
+            padding: 6px 0;
         }
 
         .s-links a {
             text-decoration: none;
-            color: #495057;
+            color: #34495e;
             font-size: 0.95rem;
             transition: 0.2s;
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .s-links a:hover {
             color: var(--secondary-color);
-            transform: translateX(5px);
+            transform: translateX(4px);
+        }
+
+        .badge-plat {
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-left: auto;
+            background: #e9ecef;
+            color: #495057;
+            white-space: nowrap;
+        }
+
+        .badge-yt {
+            background: rgba(231, 76, 60, 0.12);
+            color: #c0392b;
+        }
+
+        .badge-tt {
+            background: rgba(44, 62, 80, 0.12);
+            color: #2c3e50;
+        }
+
+        .badge-tool {
+            background: rgba(52, 152, 219, 0.15);
+            color: #2980b9;
         }
 
         /* BUTTONS */
-
         .btn-container {
             text-align: center;
-            margin-top: 50px;
+            margin-top: 40px;
         }
 
         .btn {
@@ -374,7 +380,6 @@
         }
 
         /* FOOTER */
-
         footer {
             background-color: var(--primary-color);
             color: white;
@@ -388,6 +393,11 @@
         }
 
         /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .sources-grid {
+                grid-template-columns: 1fr;
+            }
+        }
 
         @media (max-width: 768px) {
             .hero h1 {
@@ -397,26 +407,27 @@
             .section-title {
                 font-size: 2rem;
             }
-        }
 
+            .methodo-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
     </style>
 </head>
 
 <body>
 
     <!-- HERO -->
-
     <header class="hero">
         <div class="container">
             <div class="hero-content">
                 <h1>Veille Technologique</h1>
-                <p>Suivi des évolutions technologiques en systèmes et réseaux</p>
             </div>
         </div>
     </header>
 
     <!-- NAV -->
-
     <nav>
         <ul>
             <li><a href="accueil.html">Profil</a></li>
@@ -424,12 +435,11 @@
             <li><a href="projets.html">Projets</a></li>
             <li><a href="cv.html">CV</a></li>
             <li><a href="contact.html">Contact</a></li>
-            <li><a href="veille.html">Veille Techno</a></li>
+            <li><a href="veille.html">Veille Technologique</a></li>
         </ul>
     </nav>
 
     <!-- MAIN -->
-
     <main>
 
         <section class="veille-section">
@@ -438,242 +448,233 @@
 
                 <h2 class="section-title">Ma Veille Technologique</h2>
 
-                <!-- METHODO -->
-
+                <!-- METHODO & SOURCES -->
                 <div class="methodology">
 
-                    <h3>
-                        <i class="fas fa-search"></i>
-                        Méthodologie & Outils
-                    </h3>
+                    <div class="methodo-header">
+                        <h3>
+                            <i class="fas fa-layer-group"></i>
+                            Tableau de Bord & Sources de Veille
+                        </h3>
+                        <a href="https://start.me/p/bpg6EQ/page-d-accueil" target="_blank" class="btn-startme">
+                            <i class="fas fa-external-link-alt"></i> Accéder à mon Start.me
+                        </a>
+                    </div>
 
                     <p>
-                        Collecte automatisée d'informations via réseaux sociaux,
-                        IA et créateurs spécialisés dans les domaines réseaux,
-                        cybersécurité et Linux.
+                        Pour maintenir mes compétences techniques à jour en administration systèmes et réseaux, j'organise ma veille autour d'un hub centralisé sur <strong>Start.me</strong> couplé à des lecteurs de flux RSS (<strong>Feeder</strong>, <strong>Aggregator News</strong>) et des environnements d'expérimentation pratique.
                     </p>
 
-                    <!-- OUTILS -->
-
+                    <!-- OUTILS DE COLLECTE ET DE TEST -->
                     <div class="tools-minimal">
-
                         <div class="t-item">
-                            <i class="fas fa-robot"></i>
-                            Gemini
+                            <i class="fas fa-th-large"></i> Start.me
                         </div>
-
                         <div class="t-item">
-                            <i class="fab fa-twitter"></i>
-                            X / Twitter
+                            <i class="fas fa-rss"></i> Feeder & Aggregator News
                         </div>
-
                         <div class="t-item">
-                            <i class="fab fa-youtube"></i>
-                            YouTube
+                            <i class="fab fa-github"></i> GitHub
                         </div>
-
                         <div class="t-item">
-                            <i class="fab fa-tiktok"></i>
-                            TikTok
+                            <i class="fas fa-server"></i> Ollama
                         </div>
-
                     </div>
 
-                    <!-- SOURCES -->
-
+                    <!-- LES 3 COLONNES (CLOUD / ACTUS / IA) -->
                     <div class="sources-grid">
 
-                        <!-- CYBER -->
-
+                        <!-- COLONNE 1 : CLOUD -->
                         <div class="source-col">
-
-                            <div class="s-header cyber">
-                                <i class="fas fa-shield-alt"></i>
-                                Cybersécurité
+                            <div class="s-header cloud-bg">
+                                <i class="fas fa-cloud"></i>
+                                Cloud & Infrastructure
                             </div>
+                            <div class="s-body">
+                                <div class="s-subcat">Plateformes & Certifications</div>
+                                <ul class="s-links">
+                                    <li>
+                                        <a href="https://learn.microsoft.com/fr-fr/training/courses/az-900t00" target="_blank">
+                                            <i class="fab fa-microsoft"></i> Cours Azure AZ-900T00-A
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://explore.skillbuilder.aws/" target="_blank">
+                                            <i class="fab fa-aws"></i> AWS Skill Builder
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://aws.amazon.com/fr/training/learn-about/cloud-quest/" target="_blank">
+                                            <i class="fab fa-aws"></i> AWS Cloud Quest
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://aws.amazon.com/fr/training/learn-about/architect/" target="_blank">
+                                            <i class="fas fa-sitemap"></i> Architecte de solutions AWS
+                                        </a>
+                                    </li>
+                                </ul>
 
-                            <ul class="s-links">
+                                <div class="s-subcat">Chaînes Techniques</div>
+                                <ul class="s-links">
+                                    <li>
+                                        <a href="https://www.youtube.com/@LeCloudFacile" target="_blank">
+                                            LeCloudFacile <span class="badge-plat badge-yt">YouTube</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.youtube.com/@eazytraining" target="_blank">
+                                            eazytraining <span class="badge-plat badge-yt">YouTube</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.youtube.com/@cocadmin" target="_blank">
+                                            cocadmin <span class="badge-plat badge-yt">YouTube</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.youtube.com/@Cookieconnecte" target="_blank">
+                                            Cookie connecté <span class="badge-plat badge-yt">YouTube</span>
+                                        </a>
+                                    </li>
+                                </ul>
 
-                                <li>
-                                    <a href="https://www.youtube.com/@Underscore_" target="_blank">
-                                        Underscore_ (YouTube)
-                                    </a>
-                                </li>
-
-                                <li>
-                                    <a href="https://twitter.com/gossithedog" target="_blank">
-                                        GossiTheDog (X/Twitter)
-                                    </a>
-                                </li>
-
-                                <li>
-                                    <a href="https://www.youtube.com/@LiveOverflow" target="_blank">
-                                        LiveOverflow (YouTube)
-                                    </a>
-                                </li>
-
-                            </ul>
-
+                                <div class="s-subcat">Outils</div>
+                                <ul class="s-links">
+                                    <li>
+                                        <a href="https://github.com/" target="_blank">
+                                            GitHub <span class="badge-plat badge-tool">Code / IaC</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
 
-                        <!-- RESEAUX -->
-
+                        <!-- COLONNE 2 : ACTUS -->
                         <div class="source-col">
-
-                            <div class="s-header network">
-                                <i class="fas fa-network-wired"></i>
-                                Réseaux & Infrastructure
+                            <div class="s-header actus-bg">
+                                <i class="fas fa-newspaper"></i>
+                                Actus Systèmes & Cyber
                             </div>
+                            <div class="s-body">
+                                <div class="s-subcat">Sites & Correctifs</div>
+                                <ul class="s-links">
+                                    <li>
+                                        <a href="https://www.askwoody.com/" target="_blank">
+                                            <i class="fas fa-shield-alt"></i> AskWoody
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.tech2tech.fr/" target="_blank">
+                                            <i class="fas fa-tools"></i> Tech2Tech
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.it-connect.fr/cours-tutoriels/referencement-et-web/ia/" target="_blank">
+                                            <i class="fas fa-network-wired"></i> IT-Connect (Section IA)
+                                        </a>
+                                    </li>
+                                </ul>
 
-                            <ul class="s-links">
+                                <div class="s-subcat">Chaînes d'Actualité</div>
+                                <ul class="s-links">
+                                    <li>
+                                        <a href="https://www.youtube.com/@Micode" target="_blank">
+                                            Micode <span class="badge-plat badge-yt">YouTube</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.tiktok.com/@korben.info" target="_blank">
+                                            Korben <span class="badge-plat badge-tt">TikTok</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.youtube.com/@ComptoirSecu" target="_blank">
+                                            Comptoir Sécu <span class="badge-plat badge-yt">YouTube</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.youtube.com/@ITConnect-fr" target="_blank">
+                                            IT-Connect <span class="badge-plat badge-yt">YouTube</span>
+                                        </a>
+                                    </li>
+                                </ul>
 
-                                <li>
-                                    <a href="https://www.youtube.com/@NetworkChuck" target="_blank">
-                                        NetworkChuck (YouTube)
-                                    </a>
-                                </li>
-
-                                <li>
-                                    <a href="https://www.youtube.com/@JeremysITLab" target="_blank">
-                                        Jeremy's IT Lab (YouTube)
-                                    </a>
-                                </li>
-
-                                <li>
-                                    <a href="https://twitter.com/Cisco" target="_blank">
-                                        Cisco (X/Twitter)
-                                    </a>
-                                </li>
-
-                            </ul>
-
+                                <div class="s-subcat">Outils & Flux RSS</div>
+                                <ul class="s-links">
+                                    <li>
+                                        <a href="https://feeder.co/" target="_blank">
+                                            Feeder <span class="badge-plat badge-tool">Lecteur RSS</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://play.google.com/store/apps/details?id=com.tughi.aggregator" target="_blank">
+                                            Aggregator News <span class="badge-plat badge-tool">Mobile RSS</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
 
-                        <!-- LINUX -->
+                        <!-- COLONNE 3 : INTELLIGENCE ARTIFICIELLE -->
+                        <div class="source-col">
+                            <div class="s-header ia-bg">
+                                <i class="fas fa-brain"></i>
+                                Intelligence Artificielle
+                            </div>
+                            <div class="s-body">
+                                <div class="s-subcat">Plateformes & Modèles</div>
+                                <ul class="s-links">
+                                    <li>
+                                        <a href="https://mistral.ai/fr" target="_blank">
+                                            <i class="fas fa-microchip"></i> Mistral AI (France)
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://ai.google.dev/" target="_blank">
+                                            <i class="fab fa-google"></i> Google AI / Gemini
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://huggingface.co/" target="_blank">
+                                            <i class="fas fa-robot"></i> Hugging Face
+                                        </a>
+                                    </li>
+                                </ul>
 
-<div class="source-col">
+                                <div class="s-subcat">Chaînes IA & Tech</div>
+                                <ul class="s-links">
+                                    <li>
+                                        <a href="https://www.youtube.com/@Underscore_" target="_blank">
+                                            Underscore_ <span class="badge-plat badge-yt">YouTube</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.youtube.com/@MonsieurPhi" target="_blank">
+                                            Monsieur Phi <span class="badge-plat badge-yt">YouTube</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.youtube.com/@DefendIntelligence" target="_blank">
+                                            Defend Intelligence <span class="badge-plat badge-yt">YouTube</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.youtube.com/@Cookieconnecte" target="_blank">
+                                            Cookie connecté <span class="badge-plat badge-yt">YouTube</span>
+                                        </a>
+                                    </li>
+                                </ul>
 
-    <div class="s-header linux">
-        <i class="fab fa-linux"></i>
-        Linux & Systèmes
-    </div>
-
-    <ul class="s-links">
-
-        <li>
-            <a href="https://www.youtube.com/@LearnLinuxTV" target="_blank">
-                Learn Linux TV (YouTube)
-            </a>
-        </li>
-
-    </ul>
-
-</div>
-
-                    </div>
-
-                </div>
-
-                <!-- ACTUS -->
-
-                <h3 style="text-align:center; margin:40px 0 30px; color:var(--primary-color);">
-                    Derniers flux suivis
-                </h3>
-
-                <div class="veille-content">
-
-                    <!-- ACTU 1 -->
-
-                    <div class="veille-card">
-
-                        <h3>
-                            <i class="fas fa-brain"></i>
-                            L’IA Copilot intégrée aux infrastructures réseau
-                        </h3>
-
-                        <span class="date">4 mai 2026</span>
-
-                        <p>
-                            Les solutions réseau modernes intègrent désormais des assistants IA capables
-                            d’analyser automatiquement les incidents, générer des configurations Cisco
-                            et détecter des anomalies en temps réel grâce au machine learning.
-                        </p>
-
-                        <p>
-                            Source :
-                            <a href="https://blogs.cisco.com" target="_blank">
-                                Cisco AI Infrastructure
-                            </a>
-                        </p>
-
-                        <div class="tags">
-                            <span class="tag">IA</span>
-                            <span class="tag">Cisco</span>
-                            <span class="tag">Automatisation</span>
-                        </div>
-
-                    </div>
-
-                    <!-- ACTU 2 -->
-
-                    <div class="veille-card">
-
-                        <h3>
-                            <i class="fas fa-lock"></i>
-                            Hausse des cyberattaques via les faux CAPTCHA
-                        </h3>
-
-                        <span class="date">26 avril 2026</span>
-
-                        <p>
-                            De nouvelles campagnes de phishing utilisent de faux CAPTCHA afin
-                            d’exécuter des scripts PowerShell malveillants directement sur les postes Windows.
-                            Cette méthode touche principalement les entreprises et administrations.
-                        </p>
-
-                        <p>
-                            Source :
-                            <a href="https://thehackernews.com" target="_blank">
-                                The Hacker News
-                            </a>
-                        </p>
-
-                        <div class="tags">
-                            <span class="tag">Cybersécurité</span>
-                            <span class="tag">Phishing</span>
-                            <span class="tag">Windows</span>
-                        </div>
-
-                    </div>
-
-                    <!-- ACTU 3 -->
-
-                    <div class="veille-card">
-
-                        <h3>
-                            <i class="fab fa-linux"></i>
-                            Ubuntu 26.04 améliore la sécurité des serveurs
-                        </h3>
-
-                        <span class="date">18 avril 2026</span>
-
-                        <p>
-                            Canonical annonce plusieurs améliorations importantes sur Ubuntu Server 26.04,
-                            notamment un renforcement AppArmor, une meilleure isolation des conteneurs
-                            Docker et une optimisation des performances réseau.
-                        </p>
-
-                        <p>
-                            Source :
-                            <a href="https://ubuntu.com/blog" target="_blank">
-                                Ubuntu Blog
-                            </a>
-                        </p>
-
-                        <div class="tags">
-                            <span class="tag">Linux</span>
-                            <span class="tag">Ubuntu</span>
-                            <span class="tag">Serveur</span>
+                                <div class="s-subcat">Outils</div>
+                                <ul class="s-links">
+                                    <li>
+                                        <a href="https://ollama.com/" target="_blank">
+                                            Ollama <span class="badge-plat badge-tool">IA Locale</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
 
                     </div>
@@ -681,7 +682,6 @@
                 </div>
 
                 <!-- BOUTONS -->
-
                 <div class="btn-container">
                     <a href="projets.html" class="btn">Voir mes projets</a>
                     <a href="contact.html" class="btn">Me contacter</a>
@@ -694,25 +694,17 @@
     </main>
 
     <!-- FOOTER -->
-
     <footer>
-
         <div class="container">
-
             <h3>Billal El Mrasni</h3>
-
             <p>
-                Étudiant en BTS SIO SISR - Spécialité Systèmes et Réseaux
+                Administrateur Systèmes, Réseaux & Cloud
             </p>
-
             <p>
                 &copy; 2026 - Billal El Mrasni - Tous droits réservés
             </p>
-
         </div>
-
     </footer>
 
 </body>
 </html>
-```
