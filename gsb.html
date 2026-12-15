@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+    <link rel="shortcut icon" href="./favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet GSB (AP 3 & 4) - Architecture & Sécurisation Réseau</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #2980b9;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --gray: #7f8c8d;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            color: var(--dark-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon fill="rgba(255,255,255,0.05)" points="0,100 100,0 100,100"/></svg>');
+            background-size: cover;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 750px;
+            margin: 0 auto 30px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 850px;
+            margin: 40px auto 0;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.85;
+        }
+        
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 15px 0;
+        }
+        
+        .nav-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            margin: 5px 10px;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 750px;
+            margin: 30px auto 0;
+        }
+        
+        .mission-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+        }
+        
+        .mission-step {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .mission-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .step-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--light-color);
+            z-index: 1;
+        }
+        
+        .step-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .step-content h3 i {
+            color: var(--secondary-color);
+            background: rgba(52, 152, 219, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .step-content p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .step-content ul {
+            padding-left: 10px;
+            margin-bottom: 25px;
+            list-style: none;
+        }
+        
+        .step-content li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .step-content li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--secondary-color);
+        }
+
+        /* Tableau Plan d'adressage VLAN */
+        .vlan-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .vlan-table th, .vlan-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .vlan-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Encart Schéma Réseau */
+        .schema-box {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .schema-box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            margin: 20px 0;
+        }
+        
+        .tools-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary-color);
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+        }
+        
+        .tool-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .tool-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .challenge-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            border-left: 4px solid var(--accent-color);
+            transition: var(--transition);
+        }
+        
+        .challenge-card:hover {
+            transform: translateX(5px);
+        }
+        
+        .challenge-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .challenge-card h4 i {
+            color: var(--accent-color);
+            font-size: 1.8rem;
+        }
+        
+        .result-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 60px 30px;
+            border-radius: 15px;
+            margin: 60px 0;
+        }
+        
+        .result-content {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .result-content h3 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .result-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .conclusion {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+            border-top: 5px solid var(--secondary-color);
+        }
+        
+        .conclusion p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .conclusion p:last-child {
+            margin-bottom: 0;
+            font-style: italic;
+            color: var(--gray);
+        }
+        
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 50px 0 30px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+        
+        .footer-links a {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .back-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 30px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-button:hover {
+            background-color: white;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .mission-step {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- En-tête -->
+    <header>
+        <div class="header-content">
+            <h1>Projet GSB — Infrastructure & Cybersécurité</h1>
+            <p class="subtitle">Déploiement d'une architecture réseau cloisonnée, haute disponibilité et interconnexion de la succursale de La Gacilly (Atelier Professionnel 3 & 4)</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Périmètres (LAN, DMZ, VLANs)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">8+</div>
+                    <div class="stat-label">Serveurs & Services déployés</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Flux filtrés & sécurisés</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#architecture" class="nav-link active">Architecture & Schéma</a>
+            <a href="#etapes" class="nav-link">Réalisations techniques</a>
+            <a href="#outils" class="nav-link">Technologies déployées</a>
+            <a href="#defis" class="nav-link">Sécurité & Contraintes</a>
+            <a href="#resultats" class="nav-link">Bilan & Livrables</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- Section Architecture & Schéma -->
+        <section id="architecture">
+            <div class="section-header">
+                <h2>Architecture Réseau Réalisée</h2>
+                <p>Contexte du laboratoire Galaxy Swiss Bourdin (GSB) et modélisation des périmètres de sécurité</p>
+            </div>
+
+            <div class="schema-box">
+                <h3><i class="fas fa-project-diagram" style="color: var(--secondary-color);"></i> Schéma de l'infrastructure déployée</h3>
+                <p style="color: var(--gray); margin-top: 10px;">Cloisonnement via pare-feu pfSense entre le réseau externe, la DMZ (Serveur Web), le LAN principal et les nouveaux VLANs du site de La Gacilly.</p>
+                <img src="images/gsb.png" alt="Schéma de l'architecture réseau GSB">
+                <p style="font-size: 0.9rem; color: var(--gray);"><em>Topologie finale intégrant le routage inter-VLAN, la réplication de base de données, l'annuaire Active Directory et la supervision.</em></p>
+            </div>
+        </section>
+
+        <!-- Section Réalisations techniques -->
+        <section id="etapes" style="padding-top: 0;">
+            <div class="section-header">
+                <h2>Réalisations Techniques</h2>
+                <p>Mise en œuvre complète de l'infrastructure selon le cahier des charges GSB</p>
+            </div>
+            
+            <div class="mission-content">
+                <div class="mission-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-shield-alt"></i> Cloisonnement Réseau & Hébergement Appli-Frais</h3>
+                        <p>Mise en place d'une architecture multi-périmètres autour d'un pare-feu <strong>pfSense</strong> pour héberger en interne l'application de suivi des visites et frais (<em>visite.gsb.coop</em>) accessible aux 540 visiteurs médicaux :</p>
+                        <ul>
+                            <li><strong>Isolation en DMZ :</strong> Déploiement du serveur Web indépendant (sans stack pré-configurée type LAMP/WAMP) avec chiffrement HTTPS des échanges.</li>
+                            <li><strong>Protection des données (LAN) :</strong> Hébergement du serveur de base de données relationnelle sur le réseau interne, uniquement interrogeable par le serveur Web via filtrage strict.</li>
+                            <li><strong>Politique de filtrage :</strong> Ouverture des seuls ports strictement nécessaires entre Internet, la DMZ et le LAN.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mission-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-network-wired"></i> Segmentation VLAN — Nouveau bâtiment de La Gacilly</h3>
+                        <p>Intégration réseau de la nouvelle succursale bretonne regroupant la R&D, le Marketing et le Packaging via routage inter-VLAN et ACL restrictives :</p>
+                        <table class="vlan-table">
+                            <thead>
+                                <tr>
+                                    <th>N° VLAN</th>
+                                    <th>Service</th>
+                                    <th>Réseau IP</th>
+                                    <th>Passerelle & Règles de flux</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>VLAN 701</strong></td>
+                                    <td>Recherche & Développement</td>
+                                    <td>10.70.1.0/24</td>
+                                    <td>10.70.1.254 — Isolé des autres VLANs, accès Internet HTTP/HTTPS & serveurs centraux</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>VLAN 702</strong></td>
+                                    <td>Marketing</td>
+                                    <td>10.70.2.0/24</td>
+                                    <td>10.70.2.254 — Communication autorisée avec le VLAN 703 (ressources partagées)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>VLAN 703</strong></td>
+                                    <td>Packaging</td>
+                                    <td>10.70.3.0/24</td>
+                                    <td>10.70.3.254 — Communication autorisée avec le VLAN 702 (ressources partagées)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="mission-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-users-cog"></i> Centralisation des Identités & Automatisation</h3>
+                        <p>Rattachement des utilisateurs et postes clients au domaine central <strong>gsb.coop</strong> afin d'unifier l'administration du siège et de la succursale :</p>
+                        <ul>
+                            <li><strong>Active Directory & Samba :</strong> Gestion centralisée des comptes, groupes et authentifications depuis le serveur AD du LAN.</li>
+                            <li><strong>Automatisation PowerShell :</strong> Développement et exécution d'un script PowerShell permettant la création automatique des utilisateurs et de leurs dossiers personnels partagés.</li>
+                            <li><strong>Administration sécurisée :</strong> Durcissement des équipements actifs (accès uniquement en console ou SSH, bannissement de Telnet/HTTP) et synchronisation horaire via serveur NTP (<code>SRV_Temps</code>).</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mission-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-server"></i> Haute Disponibilité, Sauvegardes & Supervision</h3>
+                        <p>Garantie de la continuité de service et du maintien en condition opérationnelle de l'infrastructure :</p>
+                        <ul>
+                            <li><strong>Tolérance aux pannes & Sauvegardes :</strong> Mise en place d'une réplication Maître/Esclave sur la base de données, couplée à une sauvegarde automatisée vers un serveur <strong>NFS</strong> dédié.</li>
+                            <li><strong>Supervision proactive :</strong> Déploiement de <strong>Zabbix</strong> pour surveiller l'état des serveurs, la charge réseau et déclencher des alertes en cas d'incident.</li>
+                            <li><strong>Gestion de parc :</strong> Référencement complet des équipements actifs et serveurs sous <strong>GLPI</strong> pour le suivi matériel et la gestion des tickets.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Technologies déployées -->
+        <section id="outils">
+            <div class="section-header">
+                <h2>Technologies & Services Déployés</h2>
+                <p>L'écosystème logiciel et réseau mis en place sur la maquette virtuelle</p>
+            </div>
+            
+            <div class="tools-section">
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-fire-alt"></i>
+                    </div>
+                    <h4>pfSense & Routage VLAN</h4>
+                    <p>Pare-feu périmétrique, filtrage des flux LAN/DMZ/WAN et routage inter-VLAN sécurisé.</p>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fab fa-windows"></i>
+                    </div>
+                    <h4>Active Directory & PowerShell</h4>
+                    <p>Annuaire d'entreprise (gsb.coop), partages Samba et automatisation du provisioning utilisateurs.</p>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h4>BDD Répliquée & NFS</h4>
+                    <p>Architecture base de données Maître/Esclave haute disponibilité et externalisation des sauvegardes sur NFS.</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>Zabbix</h4>
+                    <p>Supervision temps réel de la disponibilité des serveurs, services réseaux et ressources matérielles.</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h4>GLPI</h4>
+                    <p>Inventaire centralisé du parc informatique et gestion des incidents (helpdesk).</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h4>Serveur Web (DMZ)</h4>
+                    <p>Hébergement sécurisé de l'application Appli-Frais en HTTPS avec modules indépendants.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Défis & Sécurité -->
+        <section id="defis">
+            <div class="section-header">
+                <h2>Enjeux de Cybersécurité & Contraintes</h2>
+                <p>Réponses techniques apportées aux exigences de disponibilité, d'intégrité et de confidentialité (DIC)</p>
+            </div>
+            
+            <div class="mission-content">
+                <div class="challenge-card">
+                    <h4><i class="fas fa-user-secret"></i> Exposition externe de l'application Web</h4>
+                    <p>L'application devant être accessible aux visiteurs médicaux depuis Internet sans exposer les données sensibles du laboratoire.</p>
+                    <p><strong>Solution mise en œuvre :</strong> Placement du serveur Web en DMZ, chiffrement SSL/TLS obligatoire, authentification préalable et interdiction totale d'accès direct depuis l'extérieur vers le serveur de base de données situé dans le LAN.</p>
+                </div>
+                
+                <div class="challenge-card">
+                    <h4><i class="fas fa-lock"></i> Confidentialité du service R&D (La Gacilly)</h4>
+                    <p>Le département Recherche & Développement manipule des données stratégiques sur de nouvelles molécules et ne doit pas être accessible par les autres services du bâtiment.</p>
+                    <p><strong>Solution mise en œuvre :</strong> Isolation stricte du VLAN 701 via les règles de pare-feu/ACL : blocage des flux entrants depuis les VLANs 702 (Marketing) et 703 (Packaging), tout en conservant l'accès aux ressources centrales du siège.</p>
+                </div>
+                
+                <div class="challenge-card">
+                    <h4><i class="fas fa-sync-alt"></i> Intégrité des données et tolérance aux pannes</h4>
+                    <p>Risque de perte de données financières (notes de frais) ou de désynchronisation des journaux et sauvegardes entre les différents serveurs.</p>
+                    <p><strong>Solution mise en œuvre :</strong> Réplication automatique vers une BDD esclave, sauvegardes régulières sur serveur NFS, et déploiement d'un serveur de temps NTP centralisé (<code>SRV_Temps</code>).</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Résultats -->
+        <section id="resultats">
+            <div class="section-header">
+                <h2>Bilan & Livrables Produits</h2>
+                <p>Validation de l'architecture par tests de recettage et documentation technique complète</p>
+            </div>
+            
+            <div class="result-section">
+                <div class="result-content">
+                    <h3>Infrastructure Opérationnelle & Validée</h3>
+                    <p>L'ensemble de la maquette réseau GSB a été déployé, sécurisé et validé à travers un cahier de tests de recettage couvrant chaque contrainte du cahier des charges (filtrage inter-VLAN, accès HTTPS DMZ, réplication BDD, scripts AD et alertes Zabbix).</p>
+                </div>
+            </div>
+            
+            <div class="conclusion">
+                <p>Ce projet d'envergure mené en mode projet (planification prévisionnelle et réelle, répartition des tâches en équipe, revues de jalons) m'a permis de concevoir et d'administrer une infrastructure système et réseau complète répondant à des exigences professionnelles de cybersécurité et de haute disponibilité.</p>
+                <p>En complément de la réalisation technique, j'ai rédigé l'ensemble des livrables documentaires : analyse détaillée du cahier des charges, dossier d'architecture technique, fiches de configuration serveur (plan d'adressage, services) et cahier de recettage permettant un transfert de compétences complet.</p>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Pied de page -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>À propos du projet</h3>
+                    <p>Atelier Professionnel 3 & 4 (BTS SIO SISR) — Conception, sécurisation et déploiement de l'infrastructure réseau du laboratoire Galaxy Swiss Bourdin (GSB).</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <div class="footer-links">
+                        <a href="#architecture"><i class="fas fa-arrow-right"></i> Architecture & Schéma</a>
+                        <a href="#etapes"><i class="fas fa-arrow-right"></i> Réalisations techniques</a>
+                        <a href="#outils"><i class="fas fa-arrow-right"></i> Technologies déployées</a>
+                        <a href="#defis"><i class="fas fa-arrow-right"></i> Sécurité & Contraintes</a>
+                        <a href="#resultats"><i class="fas fa-arrow-right"></i> Bilan & Livrables</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Compétences validées</h3>
+                    <div class="footer-links">
+                        <a href="#architecture"><i class="fas fa-check-circle"></i> Architecture réseau & VLAN</a>
+                        <a href="#defis"><i class="fas fa-check-circle"></i> Cybersécurité & Filtrage pfSense</a>
+                        <a href="#etapes"><i class="fas fa-check-circle"></i> Administration Windows/Linux & AD</a>
+                        <a href="#outils"><i class="fas fa-check-circle"></i> Haute disponibilité & Supervision</a>
+                    </div>
+                </div>
+            </div>
+                            
+            <!-- Bouton de retour -->
+            <div class="back-container">
+                <a href="projets.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i> Retour aux projets
+                </a>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2025 - 2026 | Projet GSB (AP 3 & 4) - Portfolio BTS SIO SISR</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Navigation fluide
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+                
+                // Mise à jour de la navigation active
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                if (this.classList.contains('nav-link')) {
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Animation au défilement
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Appliquer aux éléments
+            document.querySelectorAll('.mission-step, .tool-card, .challenge-card, .schema-box').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
