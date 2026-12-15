@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+    <link rel="shortcut icon" href="./favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet VIDISANTÉ (AP 3 & 4) - Infrastructure SaaS & Cybersécurité</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #2980b9;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --gray: #7f8c8d;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            color: var(--dark-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon fill="rgba(255,255,255,0.05)" points="0,100 100,0 100,100"/></svg>');
+            background-size: cover;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 750px;
+            margin: 0 auto 30px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 850px;
+            margin: 40px auto 0;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.85;
+        }
+        
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 15px 0;
+        }
+        
+        .nav-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            margin: 5px 10px;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 750px;
+            margin: 30px auto 0;
+        }
+        
+        .mission-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+        }
+        
+        .mission-step {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .mission-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .step-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--light-color);
+            z-index: 1;
+        }
+        
+        .step-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .step-content h3 i {
+            color: var(--secondary-color);
+            background: rgba(52, 152, 219, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .step-content p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .step-content ul {
+            padding-left: 10px;
+            margin-bottom: 25px;
+            list-style: none;
+        }
+        
+        .step-content li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .step-content li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--secondary-color);
+        }
+
+        /* Tableau Plan d'adressage */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        .vlan-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #f8f9fa;
+            border-radius: 8px;
+            overflow: hidden;
+            font-size: 0.95rem;
+        }
+
+        .vlan-table th, .vlan-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .vlan-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .vlan-table tr:hover {
+            background-color: #eef4f8;
+        }
+
+        /* Encart Schéma Réseau */
+        .schema-box {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .schema-box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            margin: 20px 0;
+        }
+        
+        .tools-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary-color);
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+        }
+        
+        .tool-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .tool-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .challenge-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            border-left: 4px solid var(--accent-color);
+            transition: var(--transition);
+        }
+        
+        .challenge-card:hover {
+            transform: translateX(5px);
+        }
+        
+        .challenge-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .challenge-card h4 i {
+            color: var(--accent-color);
+            font-size: 1.8rem;
+        }
+        
+        .result-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 60px 30px;
+            border-radius: 15px;
+            margin: 60px 0;
+        }
+        
+        .result-content {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .result-content h3 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .result-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .conclusion {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+            border-top: 5px solid var(--secondary-color);
+        }
+        
+        .conclusion p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .conclusion p:last-child {
+            margin-bottom: 0;
+            font-style: italic;
+            color: var(--gray);
+        }
+        
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 50px 0 30px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+        
+        .footer-links a {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .back-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 30px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-button:hover {
+            background-color: white;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .mission-step {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- En-tête -->
+    <header>
+        <div class="header-content">
+            <h1>Projet VIDISANTÉ — Architecture & Cybersécurité</h1>
+            <p class="subtitle">Conception et déploiement d'une infrastructure réseau sécurisée (double barrière, Bastion SSH, VPN, segmentation multi-sites) pour un éditeur SaaS médical (AP 3 & 4)</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Barrières pare-feu (pfSense / Nftables)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">12+</div>
+                    <div class="stat-label">Serveurs & VLANs segmentés</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">ANSSI</div>
+                    <div class="stat-label">Défense en profondeur & ISO 27001</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#architecture" class="nav-link active">Architecture & Adressage</a>
+            <a href="#etapes" class="nav-link">Réalisations techniques</a>
+            <a href="#outils" class="nav-link">Services & Outils</a>
+            <a href="#defis" class="nav-link">Sécurité & Arbitrages</a>
+            <a href="#resultats" class="nav-link">Bilan & Livrables</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- Section Architecture & Schéma -->
+        <section id="architecture">
+            <div class="section-header">
+                <h2>Architecture Réseau & Plan d'Adressage</h2>
+                <p>Contexte de l'éditeur SaaS VIDISANTÉ (traçabilité réglementaire de la chaîne du froid) et découpage en zones de confiance selon les recommandations de l'ANSSI</p>
+            </div>
+
+            <div class="schema-box">
+                <h3><i class="fas fa-project-diagram" style="color: var(--secondary-color);"></i> Topologie de l'infrastructure déployée</h3>
+                <p style="color: var(--gray); margin-top: 10px;">Architecture à double barrière hétérogène reliant le siège parisien (Bâtiment A & Bâtiment B) et le site distant de Lyon via tunnel VPN chiffré.</p>
+                <img src="images/applifrais.png" alt="Schéma de l'architecture réseau VIDISANTÉ">
+                <p style="font-size: 0.9rem; color: var(--gray);"><em>Cloisonnement entre Internet, les DMZ (Web & Bastion), les VLANs internes (AD, BDD & Réplication, NAS, GLPI, NTP, Zabbix), le Bâtiment B (Cisco) et Lyon.</em></p>
+            </div>
+
+            <div class="mission-step">
+                <div class="step-content">
+                    <h3><i class="fas fa-table"></i> Plan d'adressage IP & Segmentation VLAN</h3>
+                    <p>Répartition logique des machines et sous-réseaux mise en œuvre sur l'infrastructure :</p>
+                    <div class="table-responsive">
+                        <table class="vlan-table">
+                            <thead>
+                                <tr>
+                                    <th>Périmètre / VLAN</th>
+                                    <th>Équipement / Serveur</th>
+                                    <th>Adresse IP</th>
+                                    <th>Passerelle</th>
+                                    <th>Rôle dans l'infrastructure</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Bordure / Cœur</strong></td>
+                                    <td>pfSense & Nftables</td>
+                                    <td>172.16.0.1 & 172.16.0.2/30</td>
+                                    <td>WAN / FAI</td>
+                                    <td>Double barrière de filtrage hétérogène et terminaison VPN</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>VLAN DMZ Web</strong></td>
+                                    <td>Serveur WEB</td>
+                                    <td>172.16.10.10/24</td>
+                                    <td>172.16.10.254</td>
+                                    <td>Hébergement SaaS chaîne du froid et Appli-Frais</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>VLAN DMZ Bastion</strong></td>
+                                    <td>Bastion SSH</td>
+                                    <td>172.16.15.20/24</td>
+                                    <td>172.16.15.254</td>
+                                    <td>Point de rebond unique et durci pour l'administration SSH</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>VLAN AD</strong></td>
+                                    <td>Active Directory</td>
+                                    <td>172.16.20.10/24</td>
+                                    <td>172.16.20.254</td>
+                                    <td>Annuaire centralisé (<code>vidisante.local</code>) et serveur DNS</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>VLAN Interne</strong></td>
+                                    <td>NTP / BDD (+ Répl.) / GLPI / Zabbix / NAS</td>
+                                    <td>172.16.30.10 à .50/24</td>
+                                    <td>172.16.30.254</td>
+                                    <td>Chrony, MariaDB (.20 & réplication .21), GLPI, Zabbix et NAS (.50)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Bâtiment B (Cisco)</strong></td>
+                                    <td>Wiki & BDD / Archive / IoT</td>
+                                    <td>172.16.40.0, .45.20 & .50.0/24</td>
+                                    <td>Routeur Bât. B</td>
+                                    <td>Documentation Wiki (.40), preuves réglementaires (.45.20) et zone IoT (.50)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Site distant Lyon</strong></td>
+                                    <td>R&D / Avant-vente / Formation</td>
+                                    <td>172.16.210 à .230.0/24</td>
+                                    <td>pfSense Lyon</td>
+                                    <td>Interconnexion VPN permanente et isolation des VLANs métiers</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Réalisations techniques -->
+        <section id="etapes" style="padding-top: 0;">
+            <div class="section-header">
+                <h2>Réalisations Techniques</h2>
+                <p>Déploiement et sécurisation de bout en bout de la plateforme système et réseau</p>
+            </div>
+            
+            <div class="mission-content">
+                <div class="mission-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-shield-alt"></i> Double Barrière Pare-Feu & Filtrage Granulaire</h3>
+                        <p>Mise en œuvre d'une défense en profondeur reposant sur deux technologies de filtrage distinctes (<strong>pfSense</strong> en frontal/VPN et <strong>Nftables</strong> sous Linux pour le cœur interne) :</p>
+                        <ul>
+                            <li><strong>Cloisonnement Web / BDD :</strong> Autorisation stricte du flux TCP 3306 uniquement depuis le serveur Web (<code>172.16.10.10</code>) vers le serveur MariaDB interne (<code>172.16.30.20</code>).</li>
+                            <li><strong>Restriction des flux sortants :</strong> Création d'alias dédiés (<code>Ports_Maj_Internet</code> : DNS 53, HTTP 80, HTTPS 443, NTP 123) pour limiter les sorties Internet des DMZ aux seules mises à jour.</li>
+                            <li><strong>Déploiement applicatif :</strong> Hébergement des applications PHP (<em>Appli-Frais</em> et suivi chaîne du froid) avec connexion sécurisée à la base de données <code>Vidi</code>.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mission-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-terminal"></i> Bastion d'Administration SSH & Durcissement</h3>
+                        <p>Suppression de tout accès direct d'administration sur les serveurs de production conformément aux guides d'hygiène de l'ANSSI :</p>
+                        <ul>
+                            <li><strong>Rebond obligatoire :</strong> Déploiement d'un serveur Bastion dédié (<code>172.16.15.20</code>) seul autorisé à initier des connexions SSH (port 22) vers le réseau interne <code>172.16.0.0/16</code>.</li>
+                            <li><strong>Durcissement OpenSSH :</strong> Désactivation de la connexion directe en super-utilisateur (<code>PermitRootLogin no</code>), blocage du trafic ICMP (ping) sur la DMZ Bastion et création d'un compte d'administration dédié (<code>admin_vidi</code>).</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mission-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-users-cog"></i> Annuaire Active Directory & Gestion de Parc GLPI</h3>
+                        <p>Centralisation de l'authentification et référencement des actifs du système d'information :</p>
+                        <ul>
+                            <li><strong>Socle Windows Server :</strong> Installation des rôles <strong>AD DS</strong> et <strong>DNS</strong> pour le domaine <code>vidisante.local</code> (<code>172.16.20.10</code>).</li>
+                            <li><strong>Déploiement & Liaison LDAP GLPI :</strong> Installation complète de GLPI sur serveur Linux avec base MariaDB dédiée, durcissement des comptes par défaut et interconnexion LDAP avec l'Active Directory pour importer et authentifier les utilisateurs du domaine.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mission-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-hdd"></i> Haute Disponibilité, NTP & Sauvegardes Automatisées</h3>
+                        <p>Garantie de l'intégrité des journaux d'audit et de la disponibilité des données critiques :</p>
+                        <ul>
+                            <li><strong>Réplication de base de données & NTP :</strong> Déploiement d'un serveur de réplication MariaDB (<code>172.16.30.21</code>) et d'un serveur de temps Chrony (<code>172.16.30.10</code>) synchronisant l'ensemble du parc (<code>allow 172.16.0.0/16</code>).</li>
+                            <li><strong>Architecture de sauvegarde NAS :</strong> Ajout et formatage d'un disque dédié (<code>/dev/sdb</code> en <code>ext4</code> monté sur <code>/srv/backups</code> via <code>/etc/fstab</code>) sur le serveur NAS (<code>172.16.30.50</code>).</li>
+                            <li><strong>Automatisation sans mot de passe :</strong> Génération de clés cryptographiques <strong>Ed25519</strong> et planification via <code>crontab</code> d'un dump quotidien compressé de MariaDB (<code>mysqldump | gzip</code>) transféré par <code>scp</code> vers le NAS chaque nuit à 2h00.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Technologies déployées -->
+        <section id="outils">
+            <div class="section-header">
+                <h2>Technologies & Services Déployés</h2>
+                <p>L'écosystème logiciel, réseau et sécurité mis en œuvre sur la maquette</p>
+            </div>
+            
+            <div class="tools-section">
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h4>pfSense & Nftables</h4>
+                    <p>Double barrière de filtrage hétérogène, routage inter-VLAN, alias de flux et tunnel VPN site-à-site.</p>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h4>Bastion Linux & OpenSSH</h4>
+                    <p>Serveur de rebond durci (<code>PermitRootLogin no</code>) isolant l'administration système.</p>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fab fa-windows"></i>
+                    </div>
+                    <h4>Active Directory & DNS</h4>
+                    <p>Contrôleur de domaine <code>vidisante.local</code> centralisant les identités et la résolution de noms.</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h4>MariaDB Répliquée & Apache/PHP</h4>
+                    <p>Hébergement dissocié des applications Web en DMZ et des bases de données répliquées en zone interne.</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-save"></i>
+                    </div>
+                    <h4>NAS Linux, Rsync & Cron</h4>
+                    <p>Stockage dédié <code>/srv/backups</code> avec dumps SQL automatisés et authentification par clé Ed25519.</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4>GLPI, Zabbix & Chrony</h4>
+                    <p>Gestion de parc liée à l'AD, supervision temps réel et synchronisation horaire NTP de l'infrastructure.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Défis & Sécurité -->
+        <section id="defis">
+            <div class="section-header">
+                <h2>Enjeux de Cybersécurité & Arbitrages Techniques</h2>
+                <p>Démarche d'analyse de risques (DIC / EBIOS RM) et justification des choix d'architecture</p>
+            </div>
+            
+            <div class="mission-content">
+                <div class="challenge-card">
+                    <h4><i class="fas fa-layer-group"></i> Choix d'une double barrière hétérogène (pfSense + Nftables)</h4>
+                    <p>Pour protéger des preuves réglementaires soumises à NIS2 et RGPD, un simple pare-feu unique crée un point de défaillance critique en cas de vulnérabilité logicielle.</p>
+                    <p><strong>Arbitrage retenu :</strong> Séparation du filtrage périmétrique (pfSense sous FreeBSD) et du filtrage interne (Nftables sous Debian). Ainsi, même en cas de compromission de la DMZ ou du frontal, une seconde barrière indépendante protège l'Active Directory et les bases de données.</p>
+                </div>
+                
+                <div class="challenge-card">
+                    <h4><i class="fas fa-network-wired"></i> Anticipation de l'intégration IoT (Bâtiment B)</h4>
+                    <p>Le nouveau service de suivi de la chaîne du froid accueillera à terme des capteurs connectés, équipements réputés vulnérables.</p>
+                    <p><strong>Solution mise en œuvre :</strong> Création dès la conception d'un segment réseau dédié et isolé (<code>172.16.50.0/24</code>) derrière l'équipement de routage du Bâtiment B, permettant de maîtriser les flux avant même le branchement des capteurs.</p>
+                </div>
+                
+                <div class="challenge-card">
+                    <h4><i class="fas fa-key"></i> Sécurisation des transferts de sauvegarde et des accès distants</h4>
+                    <p>Les sauvegardes nocturnes et l'administration à distance exposent potentiellement des identifiants privilégiés sur le réseau.</p>
+                    <p><strong>Solution mise en œuvre :</strong> Utilisation exclusive de clés asymétriques Ed25519 sans mot de passe en clair pour les transferts automatisés BDD → NAS, gestion des secrets sous KeePass et accès distant conditionné par VPN et groupes Active Directory.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Résultats -->
+        <section id="resultats">
+            <div class="section-header">
+                <h2>Bilan & Livrables Produits</h2>
+                <p>Validation de l'architecture et dossier complet de conception et d'exploitation</p>
+            </div>
+            
+            <div class="result-section">
+                <div class="result-content">
+                    <h3>Plateforme Opérationnelle & Conforme aux Exigences ANSSI</h3>
+                    <p>L'infrastructure VIDISANTÉ a été entièrement montée, configurée et validée par des tests fonctionnels et de sécurité : cloisonnement des flux vérifié sur pfSense, rebond SSH opérationnel via le Bastion, synchronisation NTP active, authentification LDAP dans GLPI et exécution automatique des sauvegardes sur le NAS.</p>
+                </div>
+            </div>
+            
+            <div class="conclusion">
+                <p>Ce projet réalisé en autonomie complète m'a placé dans le rôle d'architecte et d'administrateur systèmes et réseaux face à un cahier des charges exigeant. Il m'a permis d'appliquer concrètement les recommandations de l'ANSSI (défense en profondeur, administration sécurisée par bastion, segmentation réseau et traçabilité).</p>
+                <p>Au-delà du déploiement technique sur environnement virtualisé, j'ai produit un dossier complet comprenant le schéma logique et physique, le plan d'adressage détaillé, la matrice de flux, l'analyse des risques (DIC) ainsi que le cahier de recettes et de procédures d'exploitation.</p>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Pied de page -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>À propos du projet</h3>
+                    <p>Atelier Professionnel 3 & 4 (BTS SIO SISR) — Conception, sécurisation et déploiement de l'infrastructure réseau de l'éditeur SaaS VIDISANTÉ.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <div class="footer-links">
+                        <a href="#architecture"><i class="fas fa-arrow-right"></i> Architecture & Adressage</a>
+                        <a href="#etapes"><i class="fas fa-arrow-right"></i> Réalisations techniques</a>
+                        <a href="#outils"><i class="fas fa-arrow-right"></i> Services & Outils</a>
+                        <a href="#defis"><i class="fas fa-arrow-right"></i> Sécurité & Arbitrages</a>
+                        <a href="#resultats"><i class="fas fa-arrow-right"></i> Bilan & Livrables</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Compétences validées</h3>
+                    <div class="footer-links">
+                        <a href="#architecture"><i class="fas fa-check-circle"></i> Conception & Segmentation réseau</a>
+                        <a href="#defis"><i class="fas fa-check-circle"></i> Cybersécurité & Défense en profondeur</a>
+                        <a href="#etapes"><i class="fas fa-check-circle"></i> Administration Linux & Windows Server</a>
+                        <a href="#outils"><i class="fas fa-check-circle"></i> Sauvegarde, Supervision & Parc</a>
+                    </div>
+                </div>
+            </div>
+                            
+            <!-- Bouton de retour -->
+            <div class="back-container">
+                <a href="projets.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i> Retour aux projets
+                </a>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2025 - 2026 | Projet VIDISANTÉ (AP 3 & 4) - Portfolio Billal El Mrasni</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Navigation fluide
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+                
+                // Mise à jour de la navigation active
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                if (this.classList.contains('nav-link')) {
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Animation au défilement
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Appliquer aux éléments
+            document.querySelectorAll('.mission-step, .tool-card, .challenge-card, .schema-box').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
