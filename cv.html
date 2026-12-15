@@ -2,19 +2,21 @@
 <html lang="fr">
 <head>
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
-    <link rel="shortcut icon" href="./favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+<link rel="shortcut icon" href="./favicon.ico">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mon CV - Portfolio Billal El Mrasni</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --accent-color: #2980b9;
-            --light-color: #ecf0f1;
-            --dark-color: #2c3e50;
+            /* Palette professionnelle bleue */
+            --primary-color: #2c3e50; /* Bleu foncé */
+            --secondary-color: #3498db; /* Bleu vif */
+            --accent-color: #2980b9; /* Bleu moyen */
+            --light-color: #ecf0f1; /* Gris très clair */
+            --dark-color: #2c3e50; /* Bleu foncé */
+            --highlight: #3498db; /* Bleu vif pour accents */
             --transition: all 0.3s ease;
         }
 
@@ -39,17 +41,36 @@
             padding: 0 15px;
         }
 
+        section {
+            padding: 60px 0;
+        }
+
         /* Header - Section Hero */
         .hero {
             background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
             color: white;
-            min-height: 30vh;
+            min-height: 40vh;
             display: flex;
             align-items: center;
+            position: relative;
+            overflow: hidden;
             text-align: center;
         }
 
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon fill="rgba(255,255,255,0.05)" points="0,100 100,0 100,100"/></svg>');
+            background-size: cover;
+        }
+
         .hero-content {
+            position: relative;
+            z-index: 2;
             max-width: 800px;
             margin: 0 auto;
             padding: 20px;
@@ -57,7 +78,9 @@
 
         .hero h1 {
             font-size: 2.8rem;
+            margin: 10px 0 20px;
             letter-spacing: 1px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
         }
 
         /* Navigation */
@@ -88,6 +111,7 @@
             padding: 8px 15px;
             border-radius: 4px;
             transition: var(--transition);
+            position: relative;
         }
 
         nav a:hover {
@@ -101,6 +125,7 @@
         }
 
         .section-title {
+            text-align: center;
             font-size: 2.5rem;
             margin-bottom: 40px;
             position: relative;
@@ -120,18 +145,54 @@
         }
 
         .cv-container {
-            max-width: 850px;
+            max-width: 900px;
             margin: 30px auto;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
             border-radius: 8px;
             overflow: hidden;
+            transition: var(--transition);
             background: white;
+        }
+
+        .cv-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
         }
 
         .cv-image {
             width: 100%;
             height: auto;
             display: block;
+            border: none;
+        }
+
+        .placeholder {
+            padding: 80px 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .placeholder i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .instructions {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 800px;
+            margin: 30px auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .instructions h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
         }
 
         /* Footer */
@@ -145,6 +206,43 @@
         footer p {
             margin-bottom: 0;
             color: white;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            nav li {
+                margin: 5px 10px;
+            }
+            
+            .placeholder {
+                padding: 50px 20px;
+                font-size: 1rem;
+            }
         }
     </style>
 </head>
@@ -161,12 +259,12 @@
     <!-- Navigation -->
     <nav>
         <ul>
-            <li><a href="accueil.html">Profil</a></li>
+      <li><a href="accueil.html">Profil</a></li>
             <li><a href="competences.html">Compétences</a></li>
             <li><a href="projets.html">Projets</a></li>
             <li><a href="cv.html" class="active">CV</a></li>
             <li><a href="contact.html">Contact</a></li>
-            <li><a href="veille.html">Veille technologique</a></li>
+            <li><a href="veille.html" class="active">Veille technologique</a></li>
         </ul>
     </nav>
 
@@ -175,27 +273,68 @@
         <div class="container">
             <h2 class="section-title">Mon Parcours Professionnel</h2>
             
-            <div class="cv-container">
-                <!-- Aperçu du CV -->
-                <img src="./images/CV_Billal.png" alt="CV de Billal El Mrasni" class="cv-image">
-                
-                <!-- Bouton de téléchargement direct en PDF -->
-                <div style="padding: 25px; text-align: center; background: white;">
-                    <a href="./images/CV_Billal_El_Mrasni.pdf" download="CV_Billal_El_Mrasni.pdf" target="_blank" style="background-color: var(--secondary-color); color: white; padding: 12px 25px; border-radius: 5px; text-decoration: none; font-weight: bold; display: inline-block;">
-                        <i class="fas fa-file-pdf"></i> Télécharger mon CV (PDF)
-                    </a>
-                </div>
-            </div>
+<div class="cv-container">
+    <!-- Chemin relatif simple -->
+    <img src="images/CV_Billal.png" alt="Mon CV" class="cv-image" id="cvImage">
+    
+<!-- Bouton de téléchargement de l'image -->
+<div style="margin: 20px 0; text-align: center;">
+    <a href="images/CV_Billal_El_Mrasni.pdf" download="CV_Billal_El_Mrasni.pdf" target="_blank" class="download-btn" style="background-color: var(--secondary-color); color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold; display: inline-block;">
+    <i class="fas fa-download"></i> Télécharger mon CV
+</a>
+</div>
+    <!-- Message minimal -->
+    <div class="placeholder" id="placeholder">
+        <i class="fas fa-file-pdf"></i>
+    </div>
+</div>
+            
         </div>
     </section>
-
     <!-- Footer -->
     <footer>
         <div class="container">
             <h3>Billal El Mrasni</h3>
             <p>Étudiant en BTS SIO SISR - Spécialité Systèmes et Réseaux</p>
-            <p>&copy; 2026 - Billal El Mrasni - Tous droits réservés</p>
+            
+            
+            <p>&copy; 2025 - Billal El Mrasni - Tous droits réservés</p>
         </div>
     </footer>
+
+    <script>
+        // Script pour masquer le placeholder quand l'image est chargée
+        document.addEventListener('DOMContentLoaded', function() {
+            const image = document.getElementById('cvImage');
+            const placeholder = document.getElementById('placeholder');
+            
+            // Vérifier si l'image est chargée
+            if (image.complete && image.naturalHeight !== 0) {
+                placeholder.style.display = 'none';
+            } else {
+                image.onload = function() {
+                    placeholder.style.display = 'none';
+                };
+                
+                // Si l'image ne se charge pas (mauvais chemin)
+                image.onerror = function() {
+                    placeholder.innerHTML = `
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Image non trouvée</p>
+                        <p>Veuillez vérifier le chemin du fichier</p>
+                    `;
+                    placeholder.style.background = 'linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%)';
+                };
+            }
+            
+            // Mettre à jour la navigation active
+            const currentPage = location.pathname.split('/').pop();
+            document.querySelectorAll('nav a').forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
 </body>
 </html>
